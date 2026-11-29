@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 import byq
 NSH = {'g': 3, 's': 3}           # на сколько заданий делится поиск
 DEBUG = bool(os.environ.get('MORE_DEBUG'))
-ROUND = int(os.environ.get('MORE_ROUND', '2'))    # круг добора: 2 — запрос целой темой вопроса; 3 — запросы по отдельным предложениям вопроса и по номеру статьи
+ROUND = int(os.environ.get('MORE_ROUND', '2'))    # круг добора: 2 — запрос целой темой вопроса; 3 — запросы по отдельным предложениям вопроса и по номеру статьи; 4 — ответы поиска из баз других дисциплин
 PER_Q = 2                        # статей на один вопрос
 T_SEL = 0.30                     # порог сходства названия и аннотации с вопросом; отобранное затем просматривается глазами (DROP2)
 T_CROSS = 0.15                   # надбавка к порогу, если статья найдена не по запросу этого вопроса, а по другому запросу (в том числе на этапе 4)
@@ -23,9 +23,14 @@ GEN = [(r'подразделени\w+ собственной безопасно�
 LEAD = re.compile(r'^(судебная практика|практика судов|позиции? (конституционного|верховного) суда( российской федерации)?|разъяснения пленума верховного суда( российской федерации)?)\s+(по (делам|искам|спорам|жалобам|вопросам)\s+)?(о|об|по)?\s*', re.I)
 # снято после просмотра названий (шесть знаков ключа): другая сфера или ведомство, техническая или слишком общая статья, с вопросом совпали только слова
 DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db '
-              '9bad43 611735 295671 e41090 e23bf9 142d55 8f6119 d16685 e62222 68fa76 77f658 6e768b 975c19 b1720a 3eda63 efe038 e23def 7d4562 3a08c1 d2daab bb8e78 d0384e b9888e'.split(),
+              '9bad43 611735 295671 e41090 e23bf9 142d55 8f6119 d16685 e62222 68fa76 77f658 6e768b 975c19 b1720a 3eda63 efe038 e23def 7d4562 3a08c1 d2daab bb8e78 d0384e b9888e '
+              '3a9b5c fe9c07 7d8d5f a61706 e142c7 61e7d5 2be439 103116 361d84 52d50d 918df0 a19bfd 2c5193 4bc8b0 5deecd 3c3081 4005db 6f99f5 16b722 76f47b 846f96 25697c 70044f 8bef64 0006e5 96e993 1dd9c4 83175f '
+              'd0de35 982b0c f8e0ea 6e3314 5a9bd2 6b2dee f85924 cda055 2ad2db 3b1c2d'.split(),
          's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769 a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7 '
-              '2749bd 319a22 74802a 375390 6980b4 3615cb 3a2de4 820e32 12b2be c238ea 26bcc6 ae60b1 aa0018 34e9d6 05084d df7ae7 2aeaa4 a9be36 8d0418 be7499 93f2f7'.split()}
+              '2749bd 319a22 74802a 375390 6980b4 3615cb 3a2de4 820e32 12b2be c238ea 26bcc6 ae60b1 aa0018 34e9d6 05084d df7ae7 2aeaa4 a9be36 8d0418 be7499 93f2f7 '
+              'cda6ca 14864f d3bf58 e3b729 0d3c5c e9984b ca0863 cc1839 64c74c 867dc4 21f3e7 62abb3 7c6a31 2509d2 5009f7 38fc6f 109d45 5e3c46'.split()}
+# после просмотра статья отнесена к другому вопросу, чем подобрала программа
+FIX_Q = {'g': {'33b60f': [730]}, 's': {}}
 def uncovered(d):
     qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc%s_%s.txt' % ('' if ROUND == 2 else ROUND, d))
     if os.path.exists(fx):                      # список зафиксирован на момент добора: после добора привязка пересчитывается
@@ -103,9 +108,11 @@ def queries3():
             lf = 'cyber_q3_%s%d.txt' % (d, i + 1); open(os.path.join(HERE, lf), 'w', encoding='utf-8').write('\n'.join(rows[i * per:(i + 1) * per]) + '\n')
             open(os.path.join(DL, 'shards', 'r54_cyb_%s%d.tsv' % (d, i + 1)), 'w', encoding='utf-8').write('cybersearch\t.github/downloader/books/%s#15\t.github/downloader/books/cyber3_%s%d.tsv\n' % (lf, d, i + 1))
         print(d, 'вопросов без материалов', len(unc), '; новых запросов', len(rows), '; вопросов с новым запросом', len({r.split('\t')[0] for r in rows}))
+OTHER = ['cyber.tsv', 'cyber2.tsv', 'cyber3.tsv', 'cyber4.tsv', 'd5/cyber_gpp.tsv', 'd5/cyber_tp.tsv', 'd5/cyber_tsp.tsv', 'd5/cyber_tsp2.tsv', 'd5/cyber_up.tsv', 'd5/cyber_upp.tsv', 'd5/cyber_x3.tsv', 'd5/cyber_x4.tsv',
+         'krim/cyber1.tsv', 'krim/cyber2.tsv', 'krim/cyber3.tsv']
 def results(d):
     rows = []
-    for rnd in range(2, ROUND + 1):
+    for rnd in range(2, min(ROUND, 3) + 1):
         for i in range(1, NSH[d] + 1):
             p = os.path.join(HERE, 'cyber%d_%s%d.tsv' % (rnd, d, i))
             if os.path.exists(p): rows += [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip()]
@@ -117,6 +124,8 @@ def select():
         if not rows: print(d, 'нет результатов поиска'); continue
         # ответы поиска этапа 4 (по разделам): из них берётся то, что тогда не отбиралось, и сравнивается со всеми вопросами без материалов
         rows += [l.rstrip('\n').split('\t')[:8] + ['этап 4'] for l in open(os.path.join(HERE, 'cyber_%s.tsv' % d), encoding='utf-8') if l.strip()]
+        if ROUND >= 4:      # четвёртый круг: ответы поиска статей, сохранённые при сборе баз других дисциплин этого хранилища (тот же сайт, тот же формат)
+            for f in OTHER: rows += [l.rstrip('\n').split('\t')[:8] + ['этап 4'] for l in open(os.path.join(DL, f), encoding='utf-8') if l.strip() and l.count('\t') >= 7]
         unc, qs = uncovered(d); byn = {q['n']: q for q in qs}; st = collections.Counter(); errs = [r for r in rows if len(r) > 1 and r[1] == 'ОШИБКА']
         for q in qs:
             q['terms'] = sorted(set(byq.tokens(q['text']))); q['head'] = set(byq.tokens(byq.head(q['text'])))
@@ -212,7 +221,7 @@ def place():
             taken.add(name.lower())
             P.put(data, [os.path.join(ROOT, P.DISC[d], P.D4A, name)])
             e = dict(key=c['n'], cat='art', authors=au, title=title, kind='статья', what='', pub=c['journal'], year=int(c['year']), pages=pages, size=len(data), sha=sha,
-                     name=name, g=[], s=[], url='https://cyberleninka.ru' + c['slug'], vak=bool(c['vak']), origin='cyberleninka.ru', garbled=garbled, batch=2, round=c.get('round', 2), q=sorted(c['q']))
+                     name=name, g=[], s=[], url='https://cyberleninka.ru' + c['slug'], vak=bool(c['vak']), origin='cyberleninka.ru', garbled=garbled, batch=2, round=c.get('round', 2), q=sorted(FIX_Q[d].get(c['n'][2:], c['q'])))
             e[d] = sorted(c['t']); man.append(e); st['статей (%s)' % d] += 1
     json.dump(man, open(P.MAN + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(P.MAN + '.tmp', P.MAN)
     json.dump({d: [x for x in bad[d] if x[1] != 'не загружена'] for d in 'gs'}, open(os.path.join(HERE, 'more_fail.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # незагруженное — не брак: загрузку можно повторить
