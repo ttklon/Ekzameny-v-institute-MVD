@@ -22,8 +22,10 @@ T_NOCTX = {'g': 0.45, 's': 0.50}  # то же для статей, у котор
 GEN = [(r'подразделени\w+ собственной безопасности', 'органов внутренних дел'), (r'сотрудник\w* подразделени\w+ собственной безопасности', 'сотрудников органов внутренних дел')]
 LEAD = re.compile(r'^(судебная практика|практика судов|позиции? (конституционного|верховного) суда( российской федерации)?|разъяснения пленума верховного суда( российской федерации)?)\s+(по (делам|искам|спорам|жалобам|вопросам)\s+)?(о|об|по)?\s*', re.I)
 # снято после просмотра названий (шесть знаков ключа): другая сфера или ведомство, техническая или слишком общая статья, с вопросом совпали только слова
-DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db'.split(),
-         's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769 a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7'.split()}
+DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db '
+              '9bad43 611735 295671 e41090 e23bf9 142d55 8f6119 d16685 e62222 68fa76 77f658 6e768b 975c19 b1720a 3eda63 efe038 e23def 7d4562'.split(),
+         's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769 a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7 '
+              '2749bd 319a22 74802a 375390 6980b4 3615cb 3a2de4 820e32 12b2be c238ea 26bcc6 ae60b1 aa0018 34e9d6 05084d df7ae7'.split()}
 def uncovered(d):
     qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc%s_%s.txt' % ('' if ROUND == 2 else ROUND, d))
     if os.path.exists(fx):                      # список зафиксирован на момент добора: после добора привязка пересчитывается
@@ -122,12 +124,13 @@ def select():
         qw = {t: 1.0 if n <= lo else (0.4 if n >= hi else 1.0 - 0.6 * math.log(n / lo) / math.log(hi / lo)) for t, n in qf.items()}
         # уже имеющееся и уже отвергнутое: всё, что отбиралось на этапе 4
         old = {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected.json' % d), encoding='utf-8'))}
+        if ROUND > 2: old |= {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8'))}   # отобранное на прошлых кругах добора (взятое и снятое) повторно не рассматривается
         arts = {}; hits = collections.defaultdict(set); seen_t = {}
         for r in rows:
             if len(r) < 8 or r[1] == 'ОШИБКА': continue
             tag, year, vak, journal, authors, title, link, abstr = r[:8]; own_q = r[-1] != 'этап 4'; st['строк' if own_q else 'строк этапа 4'] += 1
             if not link or not authors.strip(): continue
-            if link in old: st['уже отбиралась на этапе 4'] += 1; continue
+            if link in old: st['уже отбиралась раньше'] += 1; continue
             tl = title.lower().replace('ё', 'е'); al = abstr.lower().replace('ё', 'е')
             if link not in arts:
                 if sci.BAD.search(title) or sci.BAD.search(journal): st['иностранное, историческое'] += 1; continue
@@ -172,7 +175,8 @@ def select():
         if DEBUG: json.dump([(a, b, arts[c]['title'], e) for a, b, c, e in ALL], open('/tmp/all_%s.json' % d, 'w', encoding='utf-8'), ensure_ascii=False)
         print(d.upper(), 'вопросов без материалов', len(unc), '; запросов с ответом', len({r[0] for r in rows}), '; ошибок поиска', len(errs), '; строк', st['строк'], dict(st))
         print('  прошло фильтры статей', len(arts), '; отобрано', len(sel), '(ВАК %d)' % sum(c['vak'] for c in sel), 'по годам', dict(sorted(collections.Counter(c['year'] for c in sel).items())), '; вопросов со статьёй', got, 'из', len(unc))
-        need = [c for c in sel if c['n'][2:] not in DROP2[d] and not os.path.exists(os.path.join(ROOT, '.work', 'art2', c['n'] + '.pdf'))]
+        placed = {m['key'] for m in json.load(open(os.path.join(HERE, 'manifest_sci.json'), encoding='utf-8')) if m.get('batch') == 2 and m[d]}
+        need = [c for c in sel if c['n'][2:] not in DROP2[d] and c['n'] not in placed and not os.path.exists(os.path.join(ROOT, '.work', 'art2', c['n'] + '.pdf'))]
         print('  снято после просмотра названий', sum(1 for c in sel if c['n'][2:] in DROP2[d]), '; к загрузке', len(need))
         k = 2; b = [[] for _ in range(k)]
         for i, c in enumerate(need): b[i % k].append(c)
