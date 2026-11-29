@@ -1,0 +1,8 @@
+get	https://web.archive.org/web/2024id_/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2024.html
+get	https://web.archive.org/web/2022id_/https://docs.cntd.ru/document/499089021	.work/npa2/k1_w2022.html
+get	https://web.archive.org/web/2019id_/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2019.html
+get	https://web.archive.org/web/2021/http://docs.cntd.ru/document/499089021	.work/npa2/k1_w2021r.html
+get	http://web.archive.org/cdx/search/cdx?url=docs.cntd.ru/document/499089021&output=txt&limit=40	.work/npa2/k1_cdx.txt
+get	http://docs.pravo.ru/document/view/45138289/51341184	.work/npa2/k1_pravo_http.html
+get	https://web.archive.org/web/2024id_/http://docs.pravo.ru/document/view/45138289/51341184	.work/npa2/k1_pravo_w.html
+get	http://web.archive.org/cdx/search/cdx?url=docs.cntd.ru/document/499078196&output=txt&limit=60	.work/npa2/p1045_cdx.txt
