@@ -12,10 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DL = os.path.dirname(HERE); R
 sys.path.insert(0, HERE)
 import byq
 NSH = {'g': 3, 's': 3}           # на сколько заданий делится поиск
+DEBUG = bool(os.environ.get('MORE_DEBUG'))
 PER_Q = 2                        # статей на один вопрос
-T_SEL = 0.42                     # порог сходства названия и аннотации с вопросом
+T_SEL = 0.30                     # порог сходства названия и аннотации с вопросом; отобранное затем просматривается глазами (DROP2)
+T_NOCTX = {'g': 0.45, 's': 0.50}  # то же для статей, у которых нет признака дисциплины или правовой темы (общая тема: досмотр, взятка; техника, организация движения)
 GEN = [(r'подразделени\w+ собственной безопасности', 'органов внутренних дел'), (r'сотрудник\w* подразделени\w+ собственной безопасности', 'сотрудников органов внутренних дел')]
 LEAD = re.compile(r'^(судебная практика|практика судов|позиции? (конституционного|верховного) суда( российской федерации)?|разъяснения пленума верховного суда( российской федерации)?)\s+(по (делам|искам|спорам|жалобам|вопросам)\s+)?(о|об|по)?\s*', re.I)
+# снято после просмотра названий (шесть знаков ключа): другая сфера или ведомство, техническая или слишком общая статья, с вопросом совпали только слова
+DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375'.split(),
+         's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769'.split()}
 def uncovered(d):
     qs, parts = byq.questions(d); have = {x['q'] for x in json.load(open(os.path.join(HERE, 'byq_%s.json' % d), encoding='utf-8'))}
     return [q for q in qs if q['n'] not in have], qs
@@ -47,6 +52,114 @@ def queries():
             lf = 'cyber_q2_%s%d.txt' % (d, i + 1); open(os.path.join(HERE, lf), 'w', encoding='utf-8').write('\n'.join(rows[i * per:(i + 1) * per]) + '\n')
             open(os.path.join(DL, 'shards', 'r50_cyb_%s%d.tsv' % (d, i + 1)), 'w', encoding='utf-8').write('cybersearch\t.github/downloader/books/%s#15\t.github/downloader/books/cyber2_%s%d.tsv\n' % (lf, d, i + 1))
         print(d, 'вопросов без материалов', len(unc), 'из', len(qs), '; запросов', len(rows), '; заданий', n)
+def results(d):
+    rows = []
+    for rnd in (2,):
+        for i in range(1, NSH[d] + 1):
+            p = os.path.join(HERE, 'cyber%d_%s%d.tsv' % (rnd, d, i))
+            if os.path.exists(p): rows += [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip()]
+    return rows
+def select():
+    import sci
+    for d in 'gs':
+        rows = results(d)
+        if not rows: print(d, 'нет результатов поиска'); continue
+        unc, qs = uncovered(d); byn = {q['n']: q for q in qs}; st = collections.Counter(); errs = [r for r in rows if len(r) > 1 and r[1] == 'ОШИБКА']
+        for q in qs:
+            q['terms'] = sorted(set(byq.tokens(q['text']))); q['head'] = set(byq.tokens(byq.head(q['text'])))
+        qf = collections.Counter(t for q in qs for t in q['terms']); lo, hi = 0.01 * len(qs), 0.10 * len(qs)
+        qw = {t: 1.0 if n <= lo else (0.4 if n >= hi else 1.0 - 0.6 * math.log(n / lo) / math.log(hi / lo)) for t, n in qf.items()}
+        # уже имеющееся и уже отвергнутое: всё, что отбиралось на этапе 4
+        old = {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected.json' % d), encoding='utf-8'))}
+        arts = {}; hits = collections.defaultdict(set); seen_t = {}
+        for r in rows:
+            if len(r) < 8 or r[1] == 'ОШИБКА': continue
+            tag, year, vak, journal, authors, title, link, abstr = r[:8]; st['строк'] += 1
+            if not link or not authors.strip(): continue
+            if link in old: st['уже отбиралась на этапе 4'] += 1; continue
+            tl = title.lower().replace('ё', 'е'); al = abstr.lower().replace('ё', 'е')
+            if link not in arts:
+                if sci.BAD.search(title) or sci.BAD.search(journal): st['иностранное, историческое'] += 1; continue
+                if sum(1 for c in title if 'a' <= c.lower() <= 'z') > len(title) * 0.4: st['название не на русском'] += 1; continue
+                if re.search(sci.NEG[d], tl): st['другая отрасль'] += 1; continue
+                ctx = bool(re.search(sci.CTX[d], tl) or len(re.findall(sci.CTX[d], al)) >= 2)      # признак дисциплины: без него статья берётся только при близком совпадении с вопросом
+                legal = bool(re.search(sci.LEGAL, tl) or len(re.findall(sci.LEGAL, al)) >= 2)   # правовая тема: без неё (техника, организация движения, психология) — тоже только при близком совпадении
+                if not ctx and not legal: st['ни признака дисциплины, ни правовой темы'] += 1; continue
+                nt = re.sub(r'[^а-яa-z0-9]+', '', tl)
+                if nt in seen_t and seen_t[nt] != link: st['повтор названия'] += 1; continue
+                seen_t[nt] = link
+                arts[link] = dict(slug=link, year=year, vak=bool(vak), journal=journal, authors=authors, title=title, ann=abstr[:300], own=set(byq.tokens(title)), ext=set(byq.tokens(abstr)), ctx=ctx and legal)
+            hits[int(tag)].add(link)
+        df = collections.Counter(t for a in arts.values() for t in a['own'] | a['ext']); n = len(arts) or 1
+        idf = lambda t: math.log(1 + (n - df.get(t, 0) + 0.5) / (df.get(t, 0) + 0.5))
+        for a in arts.values():
+            w = {t: 0.35 for t in a['ext']}; w.update({t: 1.0 for t in a['own']}); a['w'] = {t: x * idf(t) * (byq.SW if t in byq.STRUCT else 1.0) for t, x in w.items()}
+            a['norm'] = math.sqrt(sum(x * x for x in a['w'].values())) or 1.0
+        chosen = collections.OrderedDict(); perq = {}; ALL = []
+        for qn in sorted(hits):
+            q = byn[qn]; qv = {t: idf(t) * (1.0 if t in q['head'] else 0.3) * qw[t] * (byq.SW if t in byq.STRUCT else 1.0) for t in q['terms']}
+            qn_ = math.sqrt(sum(x * x for t, x in qv.items() if t in q['head'])) or 1.0; cand = []
+            for link in hits[qn]:
+                a = arts[link]; sh = [t for t in qv if t in a['w']]
+                if not sh or (all(t in byq.STRUCT for t in sh) and len(sh) < 3): continue
+                # слова темы вопроса должны быть в названии: совпадения с одной аннотацией мало
+                if not any(t in a['own'] and t not in byq.STRUCT for t in q['head']): continue
+                sim = min(1.0, sum(qv[t] * a['w'][t] for t in sh) / (qn_ * a['norm']))
+                if sim >= (T_SEL if a['ctx'] else T_NOCTX[d]) or (DEBUG and sim >= 0.25): cand.append((sim + (0.02 if a['vak'] else 0) + {'2026': 0.02, '2025': 0.02, '2024': 0.01}.get(a['year'], 0), sim, link))
+            cand.sort(reverse=True); perq[qn] = cand[:PER_Q]; ALL.extend((sim, qn, link, arts[link]['ctx']) for _, sim, link in cand)
+            for _, sim, link in cand[:PER_Q]:
+                c = chosen.setdefault(link, dict({k: arts[link][k] for k in ('slug', 'year', 'vak', 'journal', 'authors', 'title', 'ann', 'ctx')}, t=[], q=[], sim=0))
+                if q['part'] not in c['t']: c['t'].append(q['part'])
+                c['q'].append(qn); c['sim'] = max(c['sim'], round(sim, 3))
+        sel = []
+        for link, c in chosen.items():
+            c['n'] = 'b' + d + hashlib.sha1(link.encode('utf-8')).hexdigest()[:6]; sel.append(c)
+        json.dump(sel, open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        got = sum(1 for qn in perq if perq[qn])
+        if DEBUG: json.dump([(a, b, arts[c]['title'], e) for a, b, c, e in ALL], open('/tmp/all_%s.json' % d, 'w', encoding='utf-8'), ensure_ascii=False)
+        print(d.upper(), 'вопросов без материалов', len(unc), '; запросов с ответом', len({r[0] for r in rows}), '; ошибок поиска', len(errs), '; строк', st['строк'], dict(st))
+        print('  прошло фильтры статей', len(arts), '; отобрано', len(sel), '(ВАК %d)' % sum(c['vak'] for c in sel), 'по годам', dict(sorted(collections.Counter(c['year'] for c in sel).items())), '; вопросов со статьёй', got, 'из', len(unc))
+        need = [c for c in sel if c['n'][2:] not in DROP2[d] and not os.path.exists(os.path.join(ROOT, '.work', 'art2', c['n'] + '.pdf'))]
+        print('  снято после просмотра названий', sum(1 for c in sel if c['n'][2:] in DROP2[d]), '; к загрузке', len(need))
+        k = 2; b = [[] for _ in range(k)]
+        for i, c in enumerate(need): b[i % k].append(c)
+        for i, x in enumerate(b, 1):
+            with open(os.path.join(DL, 'shards', 'r%s_art_%s%d.tsv' % (os.environ.get('MORE_ROUND', '51'), d, i)), 'w', encoding='utf-8') as f:
+                for c in x: f.write('get\thttps://cyberleninka.ru%s/pdf\t.work/art2/%s.pdf\n' % (c['slug'], c['n']))
+def place():
+    import sci_place as P          # после импорта рабочий каталог — корень репозитория
+    S5 = P.S5; man = json.load(open(P.MAN, encoding='utf-8')); st = collections.Counter(); bad = {'g': [], 's': []}
+    for m in [m for m in man if m.get('batch') == 2]:                       # повторный запуск: убрать разложенное этим же добором
+        for d in 'gs':
+            t = os.path.join(ROOT, P.DISC[d], P.D4A, m['name'])
+            if m[d] and os.path.exists(t): os.remove(t)
+    man = [m for m in man if m.get('batch') != 2]
+    for d in 'gs':
+        sel = json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8'))
+        taken = {m['name'].lower() for m in man if m['cat'] == 'art' and m[d]}; shas = {m['sha'] for m in man if m['cat'] == 'art' and m[d]}
+        for c in sel:
+            if c['n'][2:] in DROP2[d]: st['снято после просмотра названий (%s)' % d] += 1; continue
+            src = os.path.join(ROOT, '.work', 'art2', c['n'] + '.pdf')
+            if not os.path.exists(src): st['статья не загружена (%s)' % d] += 1; bad[d].append((c['n'], 'не загружена', c['title'])); continue
+            data = open(src, 'rb').read(); pages, text = P.pdf_info(data)
+            if not pages or len(text.strip()) < 200: st['брак статьи (%s)' % d] += 1; bad[d].append((c['n'], 'нет текстового слоя' if pages else 'не PDF', c['title'])); continue
+            sha = hashlib.sha256(data).hexdigest()
+            if sha in shas: st['тот же файл уже есть (%s)' % d] += 1; continue
+            shas.add(sha); garbled = len(re.findall('[а-яё]', text.lower())) < 300
+            al = [S5.author(a).split()[0].replace('ѐ', 'ё') for a in re.split(r'[,;]\s*', c['authors']) if a.strip() and not re.search(r'центр|университет|институт|академи|мвд', a, re.I)]
+            au = ', '.join(al[:2]) + (' и др.' if len(al) > 2 else '')
+            if len(au) > 60: au = al[0] + ' и др.'
+            title = P.art_title(c['title']); name = P.art_name(S5.clean(au), title, c['journal'], c['year'])
+            base, k = name, 2
+            while name.lower() in taken: name = base[:-4] + ' (%d).pdf' % k; k += 1
+            taken.add(name.lower())
+            P.put(data, [os.path.join(ROOT, P.DISC[d], P.D4A, name)])
+            e = dict(key=c['n'], cat='art', authors=au, title=title, kind='статья', what='', pub=c['journal'], year=int(c['year']), pages=pages, size=len(data), sha=sha,
+                     name=name, g=[], s=[], url='https://cyberleninka.ru' + c['slug'], vak=bool(c['vak']), origin='cyberleninka.ru', garbled=garbled, batch=2, q=sorted(c['q']))
+            e[d] = sorted(c['t']); man.append(e); st['статей (%s)' % d] += 1
+    json.dump(man, open(P.MAN + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(P.MAN + '.tmp', P.MAN)
+    json.dump({d: bad[d] for d in 'gs'}, open(os.path.join(HERE, 'more_fail.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(dict(st)); print('макс. длина имени, байт:', max(len(m['name'].encode('utf-8')) for m in man))
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'queries': queries()
