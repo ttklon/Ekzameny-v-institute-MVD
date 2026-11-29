@@ -21,7 +21,9 @@ def more_stat(d, add):
     fail = json.load(open(os.path.join(HERE, 'more_fail.json'), encoding='utf-8')).get(d, [])
     return dict(sel=len(sel), unc=unc, nq2=cnt('cyber_q2_%s%d.txt'), nr2=cnt('cyber2_%s%d.tsv'), nq3=cnt('cyber_q3_%s%d.txt'), nr3=cnt('cyber3_%s%d.tsv'), other=other, drop=len(more.DROP2[d]), fail=fail,
                 old=sum(1 for l in open(os.path.join(HERE, 'cyber_%s.tsv' % d), encoding='utf-8') if l.strip()), qs=len({n for m in add for n in m['q']}),
-                byround=collections.Counter(m.get('round', 2) for m in add))
+                byround=collections.Counter(m.get('round', 2) for m in add), qs5=len({n for m in add if m.get('round') == 5 for n in m['q']}),
+                qs5new=len({n for m in add if m.get('round') == 5 for n in m['q']} - {n for m in add if m.get('round', 2) != 5 for n in m['q']}),
+                nq5=sum(1 for l in open(os.path.join(HERE, 'cyber_q5_%s.txt' % d), encoding='utf-8') if l.strip()), nr5=sum(1 for l in open(os.path.join(HERE, 'cyber5_%s.tsv' % d), encoding='utf-8') if l.strip()))
 def more_text(d, add):
     t = more_stat(d, add); r = t['byround']
     return ('Добор %s. Статьи искались уже не по разделам, а по отдельным вопросам — по тем %d, к которым привязка (`Учебные и научные материалы по вопросам.md`) не нашла ни одного материала. Сделано три захода. '
@@ -30,9 +32,12 @@ def more_text(d, add):
             'Третий: с оставшимися вопросами сравнены ответы поиска статей, сохранённые при сборе баз других дисциплин этого хранилища (записей — %d; тот же сайт, те же годы). '
             'Статья бралась, если её название и аннотация совпадают со словами вопроса и слово из темы вопроса есть в самом названии; для статьи, найденной по запросу другого вопроса, порог совпадения выше. '
             'На один вопрос за один заход — не более двух статей. Всего программа отобрала %d %s; названия просмотрены в паре с вопросом, %d %s как посторонние; в папку добавлено **%d %s** к %d %s (по заходам: %d, %d и %d). '
-            'В таблице НМ.2 они помечены «добор».'
+            'В таблице НМ.2 они помечены «добор».%s'
             % (MORE_DATE, t['unc'], t['nq2'], t['nr2'], t['old'], t['nq3'], t['nr3'], t['other'], t['sel'], nwords(t['sel'], 'статью', 'статьи', 'статей'), t['drop'], nwords(t['drop'], 'снята', 'сняты', 'снято'),
-               len(add), nwords(len(add), 'статья', 'статьи', 'статей'), t['qs'], nwords(t['qs'], 'вопросу', 'вопросам', 'вопросам'), r[2], r[3], r[4]))
+               len(add) - r[5], nwords(len(add) - r[5], 'статья', 'статьи', 'статей'), t['qs'] - t['qs5new'], nwords(t['qs'] - t['qs5new'], 'вопросу', 'вопросам', 'вопросам'), r[2], r[3], r[4],
+               (' Точечный добор (последний проход): для вопросов, по которым поиск не вернул ни одной записи или вернул одну, запросы написаны вручную короткими словосочетаниями (запросов — %d, записей в ответ — %d); '
+                'все названия просмотрены, взято ещё **%d %s** к %d %s. Запросы и ответы — `cyber_q5_*.txt`, `cyber5_*.tsv`, отбор — `cyber_*_selected5.json`.'
+                % (t['nq5'], t['nr5'], r[5], nwords(r[5], 'статья', 'статьи', 'статей'), t['qs5'], nwords(t['qs5'], 'вопросу', 'вопросам', 'вопросам'))) if r[5] else ''))
 def more_miss(d, add):
     t = more_stat(d, add); left = t['unc'] - t['qs']
     s = ('- Добор дал статьи к %d из %d вопросов без материалов. По остальным %d статьи 2023 года и новее, проходящей отбор, на cyberleninka.ru не нашлось: поиск возвращал статьи по соседним темам или по другой сфере. '

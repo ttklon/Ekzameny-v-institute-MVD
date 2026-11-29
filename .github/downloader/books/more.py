@@ -199,6 +199,8 @@ def place():
     for d in 'gs': bad[d] = [tuple(x) for x in prev.get(d, [])]
     for d in 'gs':
         sel = json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8'))
+        p5 = os.path.join(HERE, 'cyber_%s_selected5.json' % d)      # точечный добор: запросы написаны вручную, статьи отобраны просмотром названий
+        if os.path.exists(p5): sel = sel + json.load(open(p5, encoding='utf-8'))
         have[d] = {m['key'] for m in man if m.get('batch') == 2 and m[d]}
         taken = {m['name'].lower() for m in man if m['cat'] == 'art' and m[d]}; shas = {m['sha'] for m in man if m['cat'] == 'art' and m[d]}
         for c in sel:
