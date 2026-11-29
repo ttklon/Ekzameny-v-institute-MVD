@@ -24920,5 +24920,977 @@
 "origin": "база дисциплины «Уголовно-процессуальное право»",
 "add": 2,
 "year_seen": true
+},
+{
+"key": "bg80b116",
+"cat": "art",
+"authors": "Квитчук",
+"title": "Дорожно-патрульная служба: формирование института обеспечения дорожного движения в России (историко-правовой аспект)",
+"kind": "статья",
+"what": "",
+"pub": "Правопорядок: история, теория, практика",
+"year": 2023,
+"pages": 6,
+"size": 314910,
+"sha": "8506de49707d9af540703ee6e4766c9de714b70eea0cbe194ce708b912c6a4cb",
+"name": "Квитчук. Дорожно-патрульная служба — формирование института обеспечения…. Правопорядок — история, теория, практика, 2023.pdf",
+"g": [
+"01"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/dorozhno-patrulnaya-sluzhba-formirovanie-instituta-obespecheniya-dorozhnogo-dvizheniya-v-rossii-istoriko-pravovoy-aspekt",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+14
+]
+},
+{
+"key": "bg01d114",
+"cat": "art",
+"authors": "Жадан",
+"title": "Деятельность территориальных органов нквд дальнего востока по обеспечению безопасности дорожного движения в 1941 - 1945 гг",
+"kind": "статья",
+"what": "",
+"pub": "Омский научный вестник. Серия «Общество. История. Современность»",
+"year": 2023,
+"pages": 7,
+"size": 2277015,
+"sha": "d04f98e5acee0aff31853e748876cd03c4bc4e40d5f11b30db002fe3e4b1055e",
+"name": "Жадан. Деятельность территориальных органов нквд дальнего востока…. Омский научный вестник. Серия Общество.…, 2023.pdf",
+"g": [
+"01"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/deyatelnost-territorialnyh-organov-nkvd-dalnego-vostoka-po-obespecheniyu-bezopasnosti-dorozhnogo-dvizheniya-v-1941-1945-gg",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+14
+]
+},
+{
+"key": "bg463413",
+"cat": "art",
+"authors": "Числов",
+"title": "Эволюция специализированных служб МВД России за последние сто лет: организационно-правовой и хронологический аспект",
+"kind": "статья",
+"what": "",
+"pub": "Проблемы права",
+"year": 2026,
+"pages": 9,
+"size": 182717,
+"sha": "77dd5d4a41ffeda5e7c59d9342d14cdb246b1be6141b05d04c969c6b75311523",
+"name": "Числов. Эволюция специализированных служб МВД России за последние сто лет…. Проблемы права, 2026.pdf",
+"g": [
+"01"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/evolyutsiya-spetsializirovannyh-sluzhb-mvd-rossii-za-poslednie-sto-let-organizatsionno-pravovoy-i-hronologicheskiy-aspekt",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+14
+]
+},
+{
+"key": "bg152c0e",
+"cat": "art",
+"authors": "Литвинов, Андреев",
+"title": "К вопросу безопасности перевозки пассажиров общественным транспортом",
+"kind": "статья",
+"what": "",
+"pub": "Научный вестник Орловского юридического института МВД России имени В. В. Лукьянова",
+"year": 2024,
+"pages": 8,
+"size": 248778,
+"sha": "db4bacdfd47a84d9c8afa9c9d3e0d9b027e6d86e9ea12125ac1ba192920a8826",
+"name": "Литвинов, Андреев. К вопросу безопасности перевозки пассажиров…. Научный вестник Орловского юридического…, 2024.pdf",
+"g": [
+"03"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/k-voprosu-bezopasnosti-perevozki-passazhirov-obschestvennym-transportom",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+148
+]
+},
+{
+"key": "bgdc0423",
+"cat": "art",
+"authors": "Блошенков, Родимцев",
+"title": "Анализ показателей аварийности транспортных средств категорий м2, м3 в орловской области",
+"kind": "статья",
+"what": "",
+"pub": "Вестник техносферной безопасности и сельского развития",
+"year": 2025,
+"pages": 5,
+"size": 465315,
+"sha": "9a09093ba63dc87b3be964baa69caedf125b59a0bc6645863073255dbf700490",
+"name": "Блошенков, Родимцев. Анализ показателей аварийности транспортных…. Вестник техносферной безопасности и сельского…, 2025.pdf",
+"g": [
+"03"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/analiz-pokazateley-avariynosti-transportnyh-sredstv-kategoriy-m2-m3-v-orlovskoy-oblasti",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+148
+]
+},
+{
+"key": "bg163b7e",
+"cat": "art",
+"authors": "Смирнов, Андреев и др.",
+"title": "Правовая неопределённость запрета опасного вождения как препятствие для обеспечения принципа неотвратимости административной ответственности",
+"kind": "статья",
+"what": "",
+"pub": "Научный вестник Орловского юридического института МВД России имени В. В. Лукьянова",
+"year": 2025,
+"pages": 12,
+"size": 219190,
+"sha": "6db86837bef48602b728738d746ac52eb159dfff3fc55c680197ed225c80b9e8",
+"name": "Смирнов, Андреев и др. Правовая неопределённость запрета опасного…. Научный вестник Орловского юридического…, 2025.pdf",
+"g": [
+"03"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/pravovaya-neopredelyonnost-zapreta-opasnogo-vozhdeniya-kak-prepyatstvie-dlya-obespecheniya-printsipa-neotvratimosti",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+154
+]
+},
+{
+"key": "bg3ff425",
+"cat": "art",
+"authors": "Голубев",
+"title": "Девиантное поведение и способы профилактики опасного вождения",
+"kind": "статья",
+"what": "",
+"pub": "Полицейская деятельность",
+"year": 2023,
+"pages": 11,
+"size": 148144,
+"sha": "a67ddb9859a0bf4b8f19917cdbad778b1f497b15cd1c238222880dc13f4800f3",
+"name": "Голубев. Девиантное поведение и способы профилактики опасного вождения. Полицейская деятельность, 2023.pdf",
+"g": [
+"03"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/deviantnoe-povedenie-i-sposoby-profilaktiki-opasnogo-vozhdeniya",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+154
+]
+},
+{
+"key": "bge4a783",
+"cat": "art",
+"authors": "Дроздов, Федякова",
+"title": "Уголовно-правовые средства борьбы с «опасным вождением» как инструмент обеспечения безопасности на дорогах",
+"kind": "статья",
+"what": "",
+"pub": "Уголовная юстиция",
+"year": 2025,
+"pages": 7,
+"size": 511332,
+"sha": "5d43dccd9e2ac487f339cf9000ca56a204c41d1b69528aa0ac93a66c16731539",
+"name": "Дроздов, Федякова. Уголовно-правовые средства борьбы с опасным вождением как инструмент…. Уголовная юстиция, 2025.pdf",
+"g": [
+"03"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/ugolovno-pravovye-sredstva-borby-s-opasnym-vozhdeniem-kak-instrument-obespecheniya-bezopasnosti-na-dorogah",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+154
+]
+},
+{
+"key": "bg55fae6",
+"cat": "art",
+"authors": "Джамирзе",
+"title": "О некоторых вопросах освобождения от административной ответственности при малозначительности административного правонарушения",
+"kind": "статья",
+"what": "",
+"pub": "Гуманитарные и юридические исследования",
+"year": 2024,
+"pages": 7,
+"size": 801831,
+"sha": "3043eabf41bbe7293cedfb7fb0253d99a7b2efa96f943b6b968841521be180af",
+"name": "Джамирзе. О некоторых вопросах освобождения от административной…. Гуманитарные и юридические исследования, 2024.pdf",
+"g": [
+"04"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/o-nekotoryh-voprosah-osvobozhdeniya-ot-administrativnoy-otvetstvennosti-pri-maloznachitelnosti-administrativnogo-pravonarusheniya-1",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+227
+]
+},
+{
+"key": "bgf6a8b4",
+"cat": "art",
+"authors": "Попов, Фомина",
+"title": "Понятие и критерии малозначительности совершенного административного правонарушения",
+"kind": "статья",
+"what": "",
+"pub": "Сибирское юридическое обозрение",
+"year": 2023,
+"pages": 13,
+"size": 405081,
+"sha": "91ac556ed10a0e1430d7054dbe73ef7b713b3233d74970bbafa54789d8b91f58",
+"name": "Попов, Фомина. Понятие и критерии малозначительности совершенного…. Сибирское юридическое обозрение, 2023.pdf",
+"g": [
+"04"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/ponyatie-i-kriterii-maloznachitelnosti-sovershennogo-administrativnogo-pravonarusheniya",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+227
+]
+},
+{
+"key": "bg41aaf0",
+"cat": "art",
+"authors": "Слепенко, Слепенко",
+"title": "Квалификации действий водителя в ситуациях внезапно возникшей опасности с точки зрения крайней необходимости",
+"kind": "статья",
+"what": "",
+"pub": "Российский научный вестник",
+"year": 2026,
+"pages": 5,
+"size": 236982,
+"sha": "fa232f89c8567ac380d705aa36f981ddf79f1222026b2d2599592e696bc886db",
+"name": "Слепенко, Слепенко. Квалификации действий водителя в ситуациях внезапно возникшей…. Российский научный вестник, 2026.pdf",
+"g": [
+"04"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/kvalifikatsii-deystviy-voditelya-v-situatsiyah-vnezapno-voznikshey-opasnosti-s-tochki-zreniya-krayney-neobhodimosti",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+227
+]
+},
+{
+"key": "bgd87ba5",
+"cat": "art",
+"authors": "Сойников",
+"title": "Административная ответственность за эксплуатацию легковых автомобилей и мотоциклов с превышением установленных нормативов уровня шума выпуска отработавших газов",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Московского университета МВД России",
+"year": 2025,
+"pages": 4,
+"size": 187579,
+"sha": "0193a54d3bd77587465d5e15f1fdabdcdd8e54cdebc2f4a57fd091a7febb17d9",
+"name": "Сойников. Административная ответственность за эксплуатацию легковых…. Вестник Московского университета МВД России, 2025.pdf",
+"g": [
+"07"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/administrativnaya-otvetstvennost-za-ekspluatatsiyu-legkovyh-avtomobiley-i-mototsiklov-s-prevysheniem-ustanovlennyh-normativov",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+429
+]
+},
+{
+"key": "bg3792ad",
+"cat": "art",
+"authors": "Сафиуллин, Корнев",
+"title": "Нормирование и контроль уровня транспортного шума: отечественная и зарубежная практика, перспективы совершенствования методов измерения",
+"kind": "статья",
+"what": "",
+"pub": "Современная наука",
+"year": 2025,
+"pages": 4,
+"size": 391933,
+"sha": "7bbe69ebef3f192644dfa2d3d9001d768775b97ad6de81948a2d83c26acbd5ef",
+"name": "Сафиуллин, Корнев. Нормирование и контроль уровня транспортного шума — отечественная…. Современная наука, 2025.pdf",
+"g": [
+"07"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/normirovanie-i-kontrol-urovnya-transportnogo-shuma-otechestvennaya-i-zarubezhnaya-praktika-perspektivy-sovershenstvovaniya-metodov",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+429
+]
+},
+{
+"key": "bgbbb64b",
+"cat": "art",
+"authors": "Долгушина, Ступина",
+"title": "Видеорегистратор как объект видеотехнической экспертизы и доказательство в суде при дорожно-транспортных происшествиях с участием пешеходов",
+"kind": "статья",
+"what": "",
+"pub": "Право и государство: теория и практика",
+"year": 2024,
+"pages": 4,
+"size": 316033,
+"sha": "2d2ebda91e4da99fc6f8ca81840bc910fef59f399469510cb51476a65fba0361",
+"name": "Долгушина, Ступина. Видеорегистратор как объект видеотехнической…. Право и государство — теория и практика, 2024.pdf",
+"g": [
+"08"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/videoregistrator-kak-obekt-videotehnicheskoy-ekspertizy-i-dokazatelstvo-v-sude-pri-dorozhno-transportnyh-proisshestviyah-s",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+460
+]
+},
+{
+"key": "bg3929ef",
+"cat": "art",
+"authors": "Сучков",
+"title": "Использование видеозаписей в качестве доказательств по делам о дорожно-транспортных преступлениях",
+"kind": "статья",
+"what": "",
+"pub": "Научный вестник Орловского юридического института МВД России имени В. В. Лукьянова",
+"year": 2025,
+"pages": 10,
+"size": 548988,
+"sha": "8ab089e32ae8b9c7a707206dc8893efd2a9e6b4fdfdb4ca64825d30199206624",
+"name": "Сучков. Использование видеозаписей в качестве доказательств по делам…. Научный вестник Орловского юридического…, 2025.pdf",
+"g": [
+"08"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/ispolzovanie-videozapisey-v-kachestve-dokazatelstv-po-delam-o-dorozhno-transportnyh-prestupleniyah",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+460
+]
+},
+{
+"key": "bg4b9d50",
+"cat": "art",
+"authors": "Аксенова, Ревенко",
+"title": "Следственные ситуации первоначального этапа расследования нарушений Правил дорожного движения и эксплуатации транспортных средств и алгоритм действий следователя по ним",
+"kind": "статья",
+"what": "",
+"pub": "Закон и право",
+"year": 2024,
+"pages": 4,
+"size": 210804,
+"sha": "a52699c6251fb8549ffdafb7d984faf7dc654affcc6974615d7f1e7a5b7e1ad1",
+"name": "Аксенова, Ревенко. Следственные ситуации первоначального этапа расследования нарушений Правил…. Закон и право, 2024.pdf",
+"g": [
+"09"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/sledstvennye-situatsii-pervonachalnogo-etapa-rassledovaniya-narusheniy-pravil-dorozhnogo-dvizheniya-i-ekspluatatsii-transportnyh",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": true,
+"batch": 2,
+"round": 5,
+"q": [
+542
+]
+},
+{
+"key": "bg51b343",
+"cat": "art",
+"authors": "Бянкина, Михайлов",
+"title": "Концепция зон спокойного движения",
+"kind": "статья",
+"what": "",
+"pub": "Инженерный вестник Дона",
+"year": 2026,
+"pages": 15,
+"size": 735943,
+"sha": "58ffaf78b442f26c5a7b5ea7b53c41848cd0a8df3d19cea5a482d6bc36447a6b",
+"name": "Бянкина, Михайлов. Концепция зон спокойного движения. Инженерный вестник Дона, 2026.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/kontseptsiya-zon-spokoynogo-dvizheniya",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+595
+]
+},
+{
+"key": "bg7c0650",
+"cat": "art",
+"authors": "Измайлов, Гончаренок",
+"title": "Введение светофорного регулирования как способ успокоения движения транспортных средств, а также повышения безопасности движения пешеходных потоков вблизи социально-значимых объектов притяжения в пределах удс",
+"kind": "статья",
+"what": "",
+"pub": "Вестник науки",
+"year": 2025,
+"pages": 8,
+"size": 288216,
+"sha": "48079b2dda625d5d4a7da17b87f06035e383a92308f15114bf5241a0c31cf95a",
+"name": "Измайлов, Гончаренок. Введение светофорного регулирования как способ успокоения движения…. Вестник науки, 2025.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/vvedenie-svetofornogo-regulirovaniya-kak-sposob-uspokoeniya-dvizheniya-transportnyh-sredstv-a-takzhe-povysheniya-bezopasnosti",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+595
+]
+},
+{
+"key": "bgaac836",
+"cat": "art",
+"authors": "Рассоха, Никитин",
+"title": "Оценка эффективности спиралевидной разметки на кольцевых пересечениях автомобильных дорог",
+"kind": "статья",
+"what": "",
+"pub": "Интеллект. Инновации. Инвестиции",
+"year": 2023,
+"pages": 12,
+"size": 1205859,
+"sha": "550ea07b4f459d044a2ea6eff76a4a2f5f2a5dea389d958a16e447499acdbe1d",
+"name": "Рассоха, Никитин. Оценка эффективности спиралевидной разметки на кольцевых…. Интеллект. Инновации. Инвестиции, 2023.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/otsenka-effektivnosti-spiralevidnoy-razmetki-na-koltsevyh-peresecheniyah-avtomobilnyh-dorog",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+595
+]
+},
+{
+"key": "bg0207e8",
+"cat": "art",
+"authors": "Коденцева, Герлейн",
+"title": "Оптимальное распределение ресурсов в системе оперативного управления зимним содержанием региональной сети автомобильных дорог",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Томского государственного архитектурно-строительного университета",
+"year": 2025,
+"pages": 14,
+"size": 788820,
+"sha": "cd9490036613538699616b4727fb220d22ac60f54fd354b695f9f161db62fc2d",
+"name": "Коденцева, Герлейн. Оптимальное распределение ресурсов в системе…. Вестник Томского государственного…, 2025.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/optimalnoe-raspredelenie-resursov-v-sisteme-operativnogo-upravleniya-zimnim-soderzhaniem-regionalnoy-seti-avtomobilnyh-dorog",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+601
+]
+},
+{
+"key": "bg4dc5ef",
+"cat": "art",
+"authors": "Сторожев",
+"title": "Об актуализации национальных стандартов Российской Федерации в области обеспечения безопасности дорожного движения",
+"kind": "статья",
+"what": "",
+"pub": "Современная наука",
+"year": 2025,
+"pages": 6,
+"size": 579618,
+"sha": "eb0f59caf74594bdfe1252a5d531e1d30f722d715022c7ce1cab23b4f61a17f1",
+"name": "Сторожев. Об актуализации национальных стандартов Российской Федерации в области обеспечения…. Современная наука, 2025.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/ob-aktualizatsii-natsionalnyh-standartov-rossiyskoy-federatsii-v-oblasti-obespecheniya-bezopasnosti-dorozhnogo-dvizheniya",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+608
+]
+},
+{
+"key": "bg0b9988",
+"cat": "art",
+"authors": "Алексиков, Лескин и др.",
+"title": "Обоснование требований к проезжей части автомобильных дорог на участках с автоматическими пунктами весогабаритного контроля",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Томского государственного архитектурно-строительного университета",
+"year": 2025,
+"pages": 12,
+"size": 756640,
+"sha": "2ae18c4d8194958864a7872c532e8e3a7809d63ec1c3781aebb9f8e688105d41",
+"name": "Алексиков, Лескин и др. Обоснование требований к проезжей части автомобильных…. Вестник Томского государственного…, 2025.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/obosnovanie-trebovaniy-k-proezzhey-chasti-avtomobilnyh-dorog-na-uchastkah-s-avtomaticheskimi-punktami-vesogabaritnogo-kontrolya",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+620
+]
+},
+{
+"key": "bg74f3c9",
+"cat": "art",
+"authors": "Аристархова",
+"title": "О дифференциации размеров административных штрафов за нарушения, предусмотренные статьей 12.34 кодекса Российской Федерации об административных правонарушениях",
+"kind": "статья",
+"what": "",
+"pub": "Современная наука",
+"year": 2025,
+"pages": 4,
+"size": 292195,
+"sha": "121396509845d7363a90f874b8b6333e308ae615f3338cccc3b4804d75347b3f",
+"name": "Аристархова. О дифференциации размеров административных штрафов за нарушения, предусмотренные…. Современная наука, 2025.pdf",
+"g": [
+"11"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/o-differentsiatsii-razmerov-administrativnyh-shtrafov-za-narusheniya-predusmotrennye-statiey-12-34-kodeksa-rossiyskoy-federatsii-ob",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+638
+]
+},
+{
+"key": "bg71bbed",
+"cat": "art",
+"authors": "Титеев",
+"title": "Особенности предмета преступления, предусмотренного статьей 326 Уголовного кодекса Российской Федерации",
+"kind": "статья",
+"what": "",
+"pub": "Журнал «Безопасность дорожного движения»",
+"year": 2025,
+"pages": 4,
+"size": 314373,
+"sha": "1c98557f764899ccb38ba40f97648e845faa298e3dd8a9891236e6795566afb3",
+"name": "Титеев. Особенности предмета преступления, предусмотренного статьей 326…. Журнал Безопасность дорожного движения, 2025.pdf",
+"g": [
+"12"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/osobennosti-predmeta-prestupleniya-predusmotrennogo-statiey-326-ugolovnogo-kodeksa-rossiyskoy-federatsii",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+683
+]
+},
+{
+"key": "bg125a86",
+"cat": "art",
+"authors": "Щербаков, Несмеянов и др.",
+"title": "Частные вопросы, возникающие при проведении экспертных исследований маркировочных обозначений автомобилей марки kia",
+"kind": "статья",
+"what": "",
+"pub": "Право и управление",
+"year": 2023,
+"pages": 8,
+"size": 4284198,
+"sha": "be40c818ba9c22c9f2e68f832adb91ac64dab56fcedc38bdd5bbc794a26d7d9d",
+"name": "Щербаков, Несмеянов и др. Частные вопросы, возникающие при проведении экспертных исследований…. Право и управление, 2023.pdf",
+"g": [
+"12"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/chastnye-voprosy-voznikayuschie-pri-provedenii-ekspertnyh-issledovaniy-markirovochnyh-oboznacheniy-avtomobiley-marki-kia",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+683
+]
+},
+{
+"key": "bgbb4470",
+"cat": "art",
+"authors": "Амелин, Порываев",
+"title": "Организационно-правовые проблемы при обучении вождению и проведении практического экзамена",
+"kind": "статья",
+"what": "",
+"pub": "Современная наука",
+"year": 2026,
+"pages": 4,
+"size": 295971,
+"sha": "e74c3a55b2ec3468d3c92935324b8ab7e87882942be8d106299c11f1e1680d18",
+"name": "Амелин, Порываев. Организационно-правовые проблемы при обучении вождению и проведении…. Современная наука, 2026.pdf",
+"g": [
+"12"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/organizatsionno-pravovye-problemy-pri-obuchenii-vozhdeniyu-i-provedenii-prakticheskogo-ekzamena",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+697
+]
+},
+{
+"key": "bg92ff27",
+"cat": "art",
+"authors": "Литвинов, Андреев и др.",
+"title": "Административно-правовые аспекты функционирования каршеринга на дорогах Российской Федерации",
+"kind": "статья",
+"what": "",
+"pub": "Научный вестник Орловского юридического института МВД России имени В. В. Лукьянова",
+"year": 2026,
+"pages": 9,
+"size": 279131,
+"sha": "b56aeb57ec9ef4f6600d990b1fa6621b37d69090da4139a722721fb4d30d6e81",
+"name": "Литвинов, Андреев и др. Административно-правовые аспекты функционирования…. Научный вестник Орловского юридического…, 2026.pdf",
+"g": [
+"13"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/administrativno-pravovye-aspekty-funktsionirovaniya-karsheringa-na-dorogah-rossiyskoy-federatsii",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+742
+]
+},
+{
+"key": "bgd42814",
+"cat": "art",
+"authors": "Кузнецова",
+"title": "Влияние каршеринга на безопасность дорожного движения в России: анализ проблем и рисков",
+"kind": "статья",
+"what": "",
+"pub": "Журнал «Безопасность дорожного движения»",
+"year": 2025,
+"pages": 4,
+"size": 346422,
+"sha": "5e632479f1c2ec6f26897969e6cf9058ef07edbadcfabf9b8f9a4368267aaa7e",
+"name": "Кузнецова. Влияние каршеринга на безопасность дорожного движения в России…. Журнал Безопасность дорожного движения, 2025.pdf",
+"g": [
+"13"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/vliyanie-karsheringa-na-bezopasnost-dorozhnogo-dvizheniya-v-rossii-analiz-problem-i-riskov",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+742
+]
+},
+{
+"key": "bgea2d97",
+"cat": "art",
+"authors": "Сойников",
+"title": "Административно-правовой статус лиц, использующих для передвижения средства индивидуальной мобильности: состояние и тенденци",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Московского университета МВД России",
+"year": 2026,
+"pages": 7,
+"size": 226318,
+"sha": "4315c6b5c57ead451863a65b6d228f50e21ea33071ad86ff499553ef6ee6a156",
+"name": "Сойников. Административно-правовой статус лиц, использующих…. Вестник Московского университета МВД России, 2026.pdf",
+"g": [
+"13"
+],
+"s": [],
+"url": "https://cyberleninka.ru/article/n/administrativno-pravovoy-status-lits-ispolzuyuschih-dlya-peredvizheniya-sredstva-individualnoy-mobilnosti-sostoyanie-i-tendentsi",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+742
+]
+},
+{
+"key": "bsba8592",
+"cat": "art",
+"authors": "Алигаева",
+"title": "Современный взгляд на проблему ургентной аддикции у сотрудников правоохранительных органов",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Санкт-Петербургского университета МВД России",
+"year": 2023,
+"pages": 6,
+"size": 332605,
+"sha": "0d1b0e436e27745c559cbfe732d56c7232b3af2cff59b879e46a3fdb03c10070",
+"name": "Алигаева. Современный взгляд на проблему ургентной аддикции…. Вестник Санкт-Петербургского университета МВД…, 2023.pdf",
+"g": [],
+"s": [
+"02"
+],
+"url": "https://cyberleninka.ru/article/n/sovremennyy-vzglyad-na-problemu-urgentnoy-addiktsii-u-sotrudnikov-pravoohranitelnyh-organov",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+109
+]
+},
+{
+"key": "bsbf66b0",
+"cat": "art",
+"authors": "Вержицкая, Манолий",
+"title": "Взаимосвязь эмоциональных состояний с особенностями личности и склонностью к отклоняющемуся поведению у сотрудников МВД",
+"kind": "статья",
+"what": "",
+"pub": "Проблемы современного педагогического образования",
+"year": 2024,
+"pages": 3,
+"size": 231535,
+"sha": "8c2cfc00d23dea18288fecdcb898d22f942722ef42bae4063ae5dc488c44eab0",
+"name": "Вержицкая, Манолий. Взаимосвязь эмоциональных состояний…. Проблемы современного педагогического образо…, 2024.pdf",
+"g": [],
+"s": [
+"02"
+],
+"url": "https://cyberleninka.ru/article/n/vzaimosvyaz-emotsionalnyh-sostoyaniy-s-osobennostyami-lichnosti-i-sklonnostyu-k-otklonyayuschemusya-povedeniyu-u-sotrudnikov-mvd",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": true,
+"batch": 2,
+"round": 5,
+"q": [
+109
+]
+},
+{
+"key": "bs6213a5",
+"cat": "art",
+"authors": "Ольшевская",
+"title": "Дисциплинарное производство в органах внутренних дел: стадии, формы и актуальные проблемы правового регулирования",
+"kind": "статья",
+"what": "",
+"pub": "Вестник Московского университета МВД России",
+"year": 2026,
+"pages": 9,
+"size": 258479,
+"sha": "41347fb3db8796b5311befb68f42ecfa2459621d4f3546cbfb1be5c02584a8f4",
+"name": "Ольшевская. Дисциплинарное производство в органах внутренних дел…. Вестник Московского университета МВД России, 2026.pdf",
+"g": [],
+"s": [
+"07"
+],
+"url": "https://cyberleninka.ru/article/n/distsiplinarnoe-proizvodstvo-v-organah-vnutrennih-del-stadii-formy-i-aktualnye-problemy-pravovogo-regulirovaniya",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+329
+]
+},
+{
+"key": "bs932433",
+"cat": "art",
+"authors": "Ольшевская",
+"title": "Законодательство, регулирующее дисциплинарную ответственность сотрудников органов внутренних дел",
+"kind": "статья",
+"what": "",
+"pub": "Криминологический журнал",
+"year": 2025,
+"pages": 8,
+"size": 1027953,
+"sha": "62dc3048e6585c6729a986a9bbe45ce6a7377635a759ebf6c89636e00d6101c3",
+"name": "Ольшевская. Законодательство, регулирующее дисциплинарную ответственность сотрудников…. Криминологический журнал, 2025.pdf",
+"g": [],
+"s": [
+"07"
+],
+"url": "https://cyberleninka.ru/article/n/zakonodatelstvo-reguliruyuschee-distsiplinarnuyu-otvetstvennost-sotrudnikov-organov-vnutrennih-del",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+329
+]
+},
+{
+"key": "bs8644c8",
+"cat": "art",
+"authors": "Сосновская, Маркина",
+"title": "О механизме административно-правового обеспечения служебной дисциплины в органах внутренних дел",
+"kind": "статья",
+"what": "",
+"pub": "Вестник экономической безопасности",
+"year": 2023,
+"pages": 7,
+"size": 339956,
+"sha": "bcad1b7d799da68ca257fd53d4c5927389d175d8bd6e781d2cb9f3b1fcedfc5e",
+"name": "Сосновская, Маркина. О механизме административно-правового обеспечения…. Вестник экономической безопасности, 2023.pdf",
+"g": [],
+"s": [
+"07"
+],
+"url": "https://cyberleninka.ru/article/n/o-mehanizme-administrativno-pravovogo-obespecheniya-sluzhebnoy-distsipliny-v-organah-vnutrennih-del",
+"vak": true,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+329
+]
+},
+{
+"key": "bs9afa7f",
+"cat": "art",
+"authors": "Седова",
+"title": "Правовая основа защиты сотрудников органов внутренних дел от преступных посягательств",
+"kind": "статья",
+"what": "",
+"pub": "Вестник науки",
+"year": 2024,
+"pages": 7,
+"size": 267374,
+"sha": "b8e6f98249d2e06f61945160a54a9f3a8521c83924d0a5c1d884c280ac494871",
+"name": "Седова. Правовая основа защиты сотрудников органов внутренних дел от преступных посягательств. Вестник науки, 2024.pdf",
+"g": [],
+"s": [
+"09"
+],
+"url": "https://cyberleninka.ru/article/n/pravovaya-osnova-zaschity-sotrudnikov-organov-vnutrennih-del-ot-prestupnyh-posyagatelstv",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+444
+]
+},
+{
+"key": "bsec3e9f",
+"cat": "art",
+"authors": "Мохначук",
+"title": "Уголовно-правовые и криминалистические аспекты посягательства на жизнь сотрудника правоохранительных органов в Российской Федерации",
+"kind": "статья",
+"what": "",
+"pub": "Вестник магистратуры",
+"year": 2025,
+"pages": 3,
+"size": 372332,
+"sha": "dfadd61682e1143967f36d1a8419595203957f0fd11eaeb64205bb5329ceb497",
+"name": "Мохначук. Уголовно-правовые и криминалистические аспекты посягательства на жизнь…. Вестник магистратуры, 2025.pdf",
+"g": [],
+"s": [
+"09"
+],
+"url": "https://cyberleninka.ru/article/n/ugolovno-pravovye-i-kriminalisticheskie-aspekty-posyagatelstva-na-zhizn-sotrudnika-pravoohranitelnyh-organov-v-rossiyskoy",
+"vak": false,
+"origin": "cyberleninka.ru",
+"garbled": false,
+"batch": 2,
+"round": 5,
+"q": [
+444
+]
 }
 ]
