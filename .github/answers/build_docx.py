@@ -38,6 +38,7 @@ import re
 import sys
 
 from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -46,6 +47,7 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONT = "PT Astra Serif"
 BODY_PT = 14
+TABLE_PT = 12
 EMPTY_AFTER_QUESTION = 5
 
 DISCIPLINES = {
@@ -311,7 +313,10 @@ def border(par, sides, size=8, space=6, color="000000"):
 
 def add_runs(par, text, base_bold=False, base_italic=False):
     bold = italic = under = False
+    # « // » с пробелами по обе стороны — знак библиографического описания, а не разметка
+    text = text.replace(" // ", " \x00 ")
     for piece in TOKEN.split(typo(text)):
+        piece = piece.replace("\x00", "//")
         if piece == "**":
             bold = not bold
         elif piece == "//":
@@ -327,6 +332,35 @@ def add_runs(par, text, base_bold=False, base_italic=False):
             if under:
                 run.underline = True
     assert not (bold or italic or under), "незакрытая разметка: " + text[:80]
+
+
+def add_table(doc, rows):
+    """Таблица с сеткой: первая строка — заголовок (полужирный, повторяется на каждой странице)."""
+    width = len(rows[0])
+    assert all(len(r) == width for r in rows), "разное число ячеек в строках таблицы: " + " | ".join(rows[0])
+    table = doc.add_table(rows=len(rows), cols=width)
+    table.style = "Table Grid"
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for i, row in enumerate(rows):
+        for j, text in enumerate(row):
+            cell = table.cell(i, j)
+            par = cell.paragraphs[0]
+            para_format(par.paragraph_format, before=2, after=2, first=0)
+            par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            add_runs(par, text, base_bold=(i == 0))
+            for run in par.runs:
+                run.font.size = Pt(TABLE_PT)
+    head = table.rows[0]._tr.get_or_add_trPr()
+    mark = OxmlElement("w:tblHeader")
+    mark.set(qn("w:val"), "true")
+    head.append(mark)
+    for row in table.rows:
+        cant = OxmlElement("w:cantSplit")
+        cant.set(qn("w:val"), "true")
+        row._tr.get_or_add_trPr().append(cant)
+    gap = doc.add_paragraph()
+    para_format(gap.paragraph_format, after=0, first=0)
+    gap.paragraph_format.line_spacing = Pt(6)
 
 
 def page_number(section):
@@ -642,8 +676,18 @@ def build(code, first, last, one=False, sample=False):
             for run in par.runs:
                 run.font.size = Pt(11)
 
-        for line in q["body"]:
+        table_rows = []
+        for line in q["body"] + [""]:
             line = line.rstrip()
+            if line.startswith("|"):
+                # Строка таблицы: | ячейка | ячейка |; строка-разделитель |---|---| пропускается.
+                assert line.endswith("|"), line[:60]
+                if not re.fullmatch(r"\|[\s:|-]+\|", line):
+                    table_rows.append([c.strip() for c in line[1:-1].split("|")])
+                continue
+            if table_rows:
+                add_table(doc, table_rows)
+                table_rows = []
             if not line:
                 continue
             if line.startswith("## "):
