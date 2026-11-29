@@ -3,6 +3,7 @@
 Дисциплины: «Деятельность Госавтоинспекции» (g), «Обеспечение собственной безопасности органов внутренних дел» (s).
 Команды:
   queries  — запросы к cyberleninka.ru по каждому вопросу без материалов (cyber_q2_<d><n>.txt) и задания на поиск (shards/r50_*);
+  queries3 — третий круг: запросы по отдельным предложениям вопроса и по номеру статьи для вопросов, оставшихся без материалов (cyber_q3_*, shards/r54_*);
   select   — отбор статей по результатам поиска (cyber2_<d><n>.tsv): название и аннотация сравниваются с вопросом, не более двух статей на вопрос;
              пишет cyber_<d>_selected2.json и задания на загрузку (shards/r51_*);
   place    — проверка и раскладка загруженных файлов (.work/art2) в «Статьи», дополнение manifest_sci.json.
@@ -13,6 +14,7 @@ sys.path.insert(0, HERE)
 import byq
 NSH = {'g': 3, 's': 3}           # на сколько заданий делится поиск
 DEBUG = bool(os.environ.get('MORE_DEBUG'))
+ROUND = int(os.environ.get('MORE_ROUND', '2'))    # круг добора: 2 — запрос целой темой вопроса; 3 — запросы по отдельным предложениям вопроса и по номеру статьи
 PER_Q = 2                        # статей на один вопрос
 T_SEL = 0.30                     # порог сходства названия и аннотации с вопросом; отобранное затем просматривается глазами (DROP2)
 T_CROSS = 0.15                   # надбавка к порогу, если статья найдена не по запросу этого вопроса, а по другому запросу (в том числе на этапе 4)
@@ -23,7 +25,7 @@ LEAD = re.compile(r'^(судебная практика|практика суд�
 DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db'.split(),
          's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769 a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7'.split()}
 def uncovered(d):
-    qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc_%s.txt' % d)
+    qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc%s_%s.txt' % ('' if ROUND == 2 else ROUND, d))
     if os.path.exists(fx):                      # список зафиксирован на момент добора: после добора привязка пересчитывается
         keep = {int(l) for l in open(fx, encoding='utf-8') if l.strip()}; return [q for q in qs if q['n'] in keep], qs
     have = {x['q'] for x in json.load(open(os.path.join(HERE, 'byq_%s.json' % d), encoding='utf-8'))}
@@ -56,9 +58,52 @@ def queries():
             lf = 'cyber_q2_%s%d.txt' % (d, i + 1); open(os.path.join(HERE, lf), 'w', encoding='utf-8').write('\n'.join(rows[i * per:(i + 1) * per]) + '\n')
             open(os.path.join(DL, 'shards', 'r50_cyb_%s%d.tsv' % (d, i + 1)), 'w', encoding='utf-8').write('cybersearch\t.github/downloader/books/%s#15\t.github/downloader/books/cyber2_%s%d.tsv\n' % (lf, d, i + 1))
         print(d, 'вопросов без материалов', len(unc), 'из', len(qs), '; запросов', len(rows), '; заданий', n)
+ROAD = r'дорожн|транспорт|водител|госавтоинспекц|автомобил|пешеход|дпс|движени|дтп'
+OVD = r'сотрудник|внутренних дел|полици|собственной безопасности|мвд|должностн|служб|коррупц|взят'
+def clauses(text, d):
+    """Запросы третьего круга: каждое предложение вопроса отдельно (до двоеточия, не длиннее восьми слов) и запрос по номеру статьи."""
+    t = re.sub(r'\([^)]*\)', ' ', text); t = re.sub(r'[«»"]', '', t); out = []
+    for sent in re.split(r'(?<=[а-яё])\.\s+', t):
+        c = LEAD.sub('', sent.split(':')[0].strip(' .')); w = c.split()
+        if len(w) > 8:
+            cut = ' '.join(w[:8]); m = cut.rfind(','); c = cut[:m] if m > 25 else cut
+        c = c.strip(' ,.;—–-')
+        while re.search(r'\s(и|в|во|на|с|со|по|или|а|к|о|об|от|для|при|их|его|как|за|у|из)$', c, re.I): c = c.rsplit(' ', 1)[0].strip(' ,.;—–-')
+        sig = [x for x in byq.tokens(c) if x not in byq.STRUCT]
+        if len(sig) < 2: continue
+        if len(sig) < 4 and not re.search(ROAD if d == 'g' else OVD, c, re.I): c += ' Госавтоинспекция' if d == 'g' else ' сотрудник органов внутренних дел'
+        if d == 's':
+            for pat, rep in GEN[::-1]: c = re.sub(pat, rep, c, flags=re.I)
+        out.append(c)
+    m = re.search(r'стать\w+\s+(\d+(?:\.\d+)*(?:,\s*\d+(?:\.\d+)*)*(?:\s+и\s+\d+(?:\.\d+)*)?)\s+(КоАП|УК|УПК)', text)
+    if m:
+        first = ' '.join(LEAD.sub('', re.sub(r'\([^)]*\)', ' ', text)).split(':')[0].split('.')[0].split()[:5]).strip(' ,.;')
+        out.append('статья %s %s РФ %s' % (re.split(r',|\s+и\s+', m.group(1))[0], m.group(2), first))
+    return out
+def queries3():
+    for d in 'gs':
+        qs, parts = byq.questions(d); have = {x['q'] for x in json.load(open(os.path.join(HERE, 'byq_%s.json' % d), encoding='utf-8'))}
+        fx = os.path.join(HERE, 'more_unc3_%s.txt' % d)
+        if not os.path.exists(fx): open(fx, 'w', encoding='utf-8').write(''.join('%d\n' % q['n'] for q in qs if q['n'] not in have))
+        keep = {int(l) for l in open(fx, encoding='utf-8') if l.strip()}; unc = [q for q in qs if q['n'] in keep]
+        old = collections.defaultdict(set)
+        for i in range(1, NSH[d] + 1):
+            for l in open(os.path.join(HERE, 'cyber_q2_%s%d.txt' % (d, i)), encoding='utf-8'):
+                if l.strip(): n, q = l.rstrip('\n').split('\t'); old[int(n)].add(q.lower())
+        rows = []
+        for q in unc:
+            seen = set(old[q['n']])
+            for c in clauses(q['text'], d)[:3]:
+                if c.lower() in seen or any(c.lower() == o[:len(c)] and len(o.split()) - len(c.split()) <= 3 for o in old[q['n']]): continue
+                seen.add(c.lower()); rows.append('%d\t%s' % (q['n'], c))
+        n = NSH[d]; per = (len(rows) + n - 1) // n
+        for i in range(n):
+            lf = 'cyber_q3_%s%d.txt' % (d, i + 1); open(os.path.join(HERE, lf), 'w', encoding='utf-8').write('\n'.join(rows[i * per:(i + 1) * per]) + '\n')
+            open(os.path.join(DL, 'shards', 'r54_cyb_%s%d.tsv' % (d, i + 1)), 'w', encoding='utf-8').write('cybersearch\t.github/downloader/books/%s#15\t.github/downloader/books/cyber3_%s%d.tsv\n' % (lf, d, i + 1))
+        print(d, 'вопросов без материалов', len(unc), '; новых запросов', len(rows), '; вопросов с новым запросом', len({r.split('\t')[0] for r in rows}))
 def results(d):
     rows = []
-    for rnd in (2,):
+    for rnd in range(2, ROUND + 1):
         for i in range(1, NSH[d] + 1):
             p = os.path.join(HERE, 'cyber%d_%s%d.tsv' % (rnd, d, i))
             if os.path.exists(p): rows += [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip()]
@@ -132,7 +177,7 @@ def select():
         k = 2; b = [[] for _ in range(k)]
         for i, c in enumerate(need): b[i % k].append(c)
         for i, x in enumerate(b, 1):
-            with open(os.path.join(DL, 'shards', 'r%s_art_%s%d.tsv' % (os.environ.get('MORE_ROUND', '51'), d, i)), 'w', encoding='utf-8') as f:
+            with open(os.path.join(DL, 'shards', 'r%s_art_%s%d.tsv' % (os.environ.get('MORE_SHARD', '51'), d, i)), 'w', encoding='utf-8') as f:
                 for c in x: f.write('get\thttps://cyberleninka.ru%s/pdf\t.work/art2/%s.pdf\n' % (c['slug'], c['n']))
 def place():
     import sci_place as P          # после импорта рабочий каталог — корень репозитория
@@ -171,6 +216,7 @@ def place():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'queries': queries()
+    elif cmd == 'queries3': queries3()
     elif cmd == 'select': select()
     elif cmd == 'place': place()
     else: print(__doc__)
