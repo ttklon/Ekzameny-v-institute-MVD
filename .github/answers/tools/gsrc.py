@@ -182,3 +182,20 @@ def conv(key, n, k=800, w=None, mx=2):
         print('·')
     if not out:
         print('НЕТ ст.', n, 'в', key)
+
+
+def qmap(a, b, base='Деятельность Госавтоинспекции/2. Источники'):
+    """Печатает акты и учебные материалы, сопоставленные вопросам a..b в картах соответствия."""
+    import io as _io, re as _re, os as _os
+    for fn, tag in (('Нормативные правовые акты по вопросам.md', 'НПА'), ('2. Судебная практика/Судебная практика по вопросам.md', 'СП'), ('Учебные и научные материалы по вопросам.md', 'УЧ')):
+        p = _os.path.join(base, fn)
+        if not _os.path.exists(p):
+            print('нет файла', fn); continue
+        s = _io.open(p, encoding='utf-8').read()
+        for n in range(a, b + 1):
+            m = _re.search(r'\n\*\*%d\. ' % n, s)
+            if not m:
+                print(tag, n, '— нет'); continue
+            e = s.find('\n**', m.end()); blk = s[m.end():e if e > 0 else m.end() + 3000]
+            items = [x.strip()[2:] for x in blk.split('\n') if x.strip().startswith('- ')]
+            print('%s %d: %s' % (tag, n, ' ¦ '.join(i[:110] for i in items)))
