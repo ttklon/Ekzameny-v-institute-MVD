@@ -80,7 +80,9 @@ def pages_of(rel, oid):
     if os.path.exists(p): return json.load(open(p, encoding='utf-8'))
     import fitz
     fitz.TOOLS.mupdf_display_errors(False)
-    d = fitz.open(os.path.join(ROOT, rel)); pg = [d[i].get_text() for i in range(d.page_count)]; d.close()
+    full = os.path.join(ROOT, rel)      # файла может не быть на диске (папка другой дисциплины не развёрнута) — тогда он читается прямо из хранилища git
+    d = fitz.open(full) if os.path.exists(full) else fitz.open(stream=subprocess.run(['git', '-C', ROOT, 'cat-file', 'blob', oid], capture_output=True).stdout, filetype='pdf')
+    pg = [d[i].get_text() for i in range(d.page_count)]; d.close()
     os.makedirs(CACHE, exist_ok=True); json.dump(pg, open(p, 'w', encoding='utf-8'), ensure_ascii=False); return pg
 def sources(d):
     D = DISC[d][0]; out = []
@@ -176,7 +178,7 @@ def build(d):
     post = [collections.defaultdict(int) for _ in vocab]   # терм -> {страница: частота}
     dl = []; pfile = []; ppage = []; nofile = 0; TI = []; TP = []; off = [0]; bad = []
     for fi, s in enumerate(src):
-        if s['rel'] not in oid or not os.path.exists(os.path.join(ROOT, s['rel'])): nofile += 1; s['first'] = len(dl); s['n'] = 0; continue
+        if s['rel'] not in oid or not (os.path.exists(os.path.join(ROOT, s['rel'])) or s.get('ingit')): nofile += 1; s['first'] = len(dl); s['n'] = 0; continue
         pg = pages_of(s['rel'], oid[s['rel']]); s['first'] = len(dl)
         units = [(0, (s['title'] + '. ') * 3 + s['extra'])] + [(i + 1, t) for i, t in enumerate(pg)] if s['cat'] == 'art' else [(i + 1, t) for i, t in enumerate(pg)]
         for pno, text in units:
