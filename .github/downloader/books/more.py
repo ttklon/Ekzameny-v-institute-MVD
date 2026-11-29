@@ -23,9 +23,9 @@ GEN = [(r'подразделени\w+ собственной безопасно�
 LEAD = re.compile(r'^(судебная практика|практика судов|позиции? (конституционного|верховного) суда( российской федерации)?|разъяснения пленума верховного суда( российской федерации)?)\s+(по (делам|искам|спорам|жалобам|вопросам)\s+)?(о|об|по)?\s*', re.I)
 # снято после просмотра названий (шесть знаков ключа): другая сфера или ведомство, техническая или слишком общая статья, с вопросом совпали только слова
 DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db '
-              '9bad43 611735 295671 e41090 e23bf9 142d55 8f6119 d16685 e62222 68fa76 77f658 6e768b 975c19 b1720a 3eda63 efe038 e23def 7d4562'.split(),
+              '9bad43 611735 295671 e41090 e23bf9 142d55 8f6119 d16685 e62222 68fa76 77f658 6e768b 975c19 b1720a 3eda63 efe038 e23def 7d4562 3a08c1 d2daab bb8e78 d0384e b9888e'.split(),
          's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769 a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7 '
-              '2749bd 319a22 74802a 375390 6980b4 3615cb 3a2de4 820e32 12b2be c238ea 26bcc6 ae60b1 aa0018 34e9d6 05084d df7ae7'.split()}
+              '2749bd 319a22 74802a 375390 6980b4 3615cb 3a2de4 820e32 12b2be c238ea 26bcc6 ae60b1 aa0018 34e9d6 05084d df7ae7 2aeaa4 a9be36 8d0418 be7499 93f2f7'.split()}
 def uncovered(d):
     qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc%s_%s.txt' % ('' if ROUND == 2 else ROUND, d))
     if os.path.exists(fx):                      # список зафиксирован на момент добора: после добора привязка пересчитывается
@@ -124,7 +124,7 @@ def select():
         qw = {t: 1.0 if n <= lo else (0.4 if n >= hi else 1.0 - 0.6 * math.log(n / lo) / math.log(hi / lo)) for t, n in qf.items()}
         # уже имеющееся и уже отвергнутое: всё, что отбиралось на этапе 4
         old = {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected.json' % d), encoding='utf-8'))}
-        if ROUND > 2: old |= {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8'))}   # отобранное на прошлых кругах добора (взятое и снятое) повторно не рассматривается
+        if ROUND > 2: old |= {c['slug'] for c in json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8')) if c.get('round', 2) < ROUND}   # отобранное на прошлых кругах добора (взятое и снятое) повторно не рассматривается
         arts = {}; hits = collections.defaultdict(set); seen_t = {}
         for r in rows:
             if len(r) < 8 or r[1] == 'ОШИБКА': continue
@@ -169,7 +169,7 @@ def select():
         fp = os.path.join(HERE, 'cyber_%s_selected2.json' % d); sel = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else []; was = {c['slug'] for c in sel}
         for link, c in chosen.items():
             if link in was: continue
-            c['n'] = 'b' + d + hashlib.sha1(link.encode('utf-8')).hexdigest()[:6]; sel.append(c)
+            c['n'] = 'b' + d + hashlib.sha1(link.encode('utf-8')).hexdigest()[:6]; c['round'] = ROUND; sel.append(c)
         json.dump(sel, open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         got = len({n for c in sel for n in c['q']})
         if DEBUG: json.dump([(a, b, arts[c]['title'], e) for a, b, c, e in ALL], open('/tmp/all_%s.json' % d, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -185,17 +185,17 @@ def select():
                 for c in x: f.write('get\thttps://cyberleninka.ru%s/pdf\t.work/art2/%s.pdf\n' % (c['slug'], c['n']))
 def place():
     import sci_place as P          # после импорта рабочий каталог — корень репозитория
-    S5 = P.S5; man = json.load(open(P.MAN, encoding='utf-8')); st = collections.Counter(); bad = {'g': [], 's': []}
-    for m in [m for m in man if m.get('batch') == 2]:                       # повторный запуск: убрать разложенное этим же добором
-        for d in 'gs':
-            t = os.path.join(ROOT, P.DISC[d], P.D4A, m['name'])
-            if m[d] and os.path.exists(t): os.remove(t)
-    man = [m for m in man if m.get('batch') != 2]
+    S5 = P.S5; man = json.load(open(P.MAN, encoding='utf-8')); st = collections.Counter(); bad = {'g': [], 's': []}; have = {}
+    fp = os.path.join(HERE, 'more_fail.json'); prev = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else {}
+    for d in 'gs': bad[d] = [tuple(x) for x in prev.get(d, [])]
     for d in 'gs':
         sel = json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8'))
+        have[d] = {m['key'] for m in man if m.get('batch') == 2 and m[d]}
         taken = {m['name'].lower() for m in man if m['cat'] == 'art' and m[d]}; shas = {m['sha'] for m in man if m['cat'] == 'art' and m[d]}
         for c in sel:
             if c['n'][2:] in DROP2[d]: st['снято после просмотра названий (%s)' % d] += 1; continue
+            if c['n'] in have[d]: st['разложена раньше (%s)' % d] += 1; continue      # раскладка накопительная: разложенное на прошлых кругах не трогается
+            if any(x[0] == c['n'] for x in bad[d]): st['не взята раньше (%s)' % d] += 1; continue
             src = os.path.join(ROOT, '.work', 'art2', c['n'] + '.pdf')
             if not os.path.exists(src): st['статья не загружена (%s)' % d] += 1; bad[d].append((c['n'], 'не загружена', c['title'])); continue
             data = open(src, 'rb').read(); pages, text = P.pdf_info(data)
@@ -212,10 +212,10 @@ def place():
             taken.add(name.lower())
             P.put(data, [os.path.join(ROOT, P.DISC[d], P.D4A, name)])
             e = dict(key=c['n'], cat='art', authors=au, title=title, kind='статья', what='', pub=c['journal'], year=int(c['year']), pages=pages, size=len(data), sha=sha,
-                     name=name, g=[], s=[], url='https://cyberleninka.ru' + c['slug'], vak=bool(c['vak']), origin='cyberleninka.ru', garbled=garbled, batch=2, q=sorted(c['q']))
+                     name=name, g=[], s=[], url='https://cyberleninka.ru' + c['slug'], vak=bool(c['vak']), origin='cyberleninka.ru', garbled=garbled, batch=2, round=c.get('round', 2), q=sorted(c['q']))
             e[d] = sorted(c['t']); man.append(e); st['статей (%s)' % d] += 1
     json.dump(man, open(P.MAN + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); os.replace(P.MAN + '.tmp', P.MAN)
-    json.dump({d: bad[d] for d in 'gs'}, open(os.path.join(HERE, 'more_fail.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({d: [x for x in bad[d] if x[1] != 'не загружена'] for d in 'gs'}, open(os.path.join(HERE, 'more_fail.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # незагруженное — не брак: загрузку можно повторить
     print(dict(st)); print('макс. длина имени, байт:', max(len(m['name'].encode('utf-8')) for m in man))
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''

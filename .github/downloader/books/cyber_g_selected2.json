@@ -1547,7 +1547,8 @@
 ],
 "sim": 0.465,
 "cross": false,
-"n": "bg9bad43"
+"n": "bg9bad43",
+"round": 3
 },
 {
 "slug": "/article/n/nekotorye-problemy-pravovogo-i-organizatsionnogo-obespecheniya-antiterroristicheskoy-zaschischennosti-obektov-transportnoy",
@@ -1566,7 +1567,8 @@
 ],
 "sim": 0.66,
 "cross": true,
-"n": "bgd116aa"
+"n": "bgd116aa",
+"round": 3
 },
 {
 "slug": "/article/n/algoritm-poiska-optimalnyh-marshrutov-patrulirovaniya-naryadov-patrulno-postovoy-sluzhby-politsii",
@@ -1585,7 +1587,8 @@
 ],
 "sim": 0.536,
 "cross": false,
-"n": "bg611735"
+"n": "bg611735",
+"round": 3
 },
 {
 "slug": "/article/n/probely-pravovogo-regulirovaniya-sfery-bezopasnosti-dorozhnogo-dvizheniya",
@@ -1604,7 +1607,8 @@
 ],
 "sim": 0.316,
 "cross": false,
-"n": "bg295671"
+"n": "bg295671",
+"round": 3
 },
 {
 "slug": "/article/n/analiz-metodov-organizatsii-dorozhnogo-dvizheniya-na-reguliruemyh-perekrestkah",
@@ -1623,7 +1627,8 @@
 ],
 "sim": 0.618,
 "cross": true,
-"n": "bge41090"
+"n": "bge41090",
+"round": 3
 },
 {
 "slug": "/article/n/kibermoshennichestvo-v-sfere-oborota-elektronnyh-strahovyh-polisov-strahovaniya-grazhdanskoy-otvetstvennosti-vladeltsev",
@@ -1642,7 +1647,8 @@
 ],
 "sim": 0.532,
 "cross": true,
-"n": "bgac1b89"
+"n": "bgac1b89",
+"round": 3
 },
 {
 "slug": "/article/n/pravovye-problemy-obyazatelnogo-strahovaniya-grazhdanskoy-otvetstvennosti",
@@ -1663,7 +1669,8 @@
 ],
 "sim": 0.546,
 "cross": true,
-"n": "bgfdd135"
+"n": "bgfdd135",
+"round": 3
 },
 {
 "slug": "/article/n/institut-immunitetov-v-rossiyskom-prave-teoreticheskie-osnovy-i-klassifikatsiya",
@@ -1682,7 +1689,8 @@
 ],
 "sim": 0.478,
 "cross": false,
-"n": "bgccfacc"
+"n": "bgccfacc",
+"round": 3
 },
 {
 "slug": "/article/n/srok-davnosti-privlecheniya-k-otvetstvennosti-v-nalogovyh-pravootnosheniyah-kakov-mehanizm-realizatsii-v-2026-g",
@@ -1701,7 +1709,8 @@
 ],
 "sim": 0.514,
 "cross": false,
-"n": "bge23bf9"
+"n": "bge23bf9",
+"round": 3
 },
 {
 "slug": "/article/n/vyyavlenie-sluchaev-kogda-k-arbitrazhnomu-upravlyayuschemu-mozhet-primenyatsya-administrativnoe-nakazanie-v-vide-preduprezhdeniya",
@@ -1720,7 +1729,8 @@
 ],
 "sim": 0.463,
 "cross": false,
-"n": "bg142d55"
+"n": "bg142d55",
+"round": 3
 },
 {
 "slug": "/article/n/ponyatie-suschnost-i-mesto-otvoda-samootvoda-sudi-v-ugolovnom-sudoproizodstve",
@@ -1739,7 +1749,8 @@
 ],
 "sim": 0.461,
 "cross": false,
-"n": "bg8f6119"
+"n": "bg8f6119",
+"round": 3
 },
 {
 "slug": "/article/n/problemy-realizatsii-protsedurnyh-prav-i-garantiy-litsa-v-otnoshenii-kotorogo-vedyotsya-administrativnoe-proizvodstvo",
@@ -1758,7 +1769,8 @@
 ],
 "sim": 0.577,
 "cross": false,
-"n": "bgcfa002"
+"n": "bgcfa002",
+"round": 3
 },
 {
 "slug": "/article/n/ugolovno-protsessualnyy-status-litsa-v-otnoshenii-kotorogo-vedetsya-proizvodstvo-o-primenenii-prinuditelnyh-mer-meditsinskogo",
@@ -1777,7 +1789,8 @@
 ],
 "sim": 0.482,
 "cross": false,
-"n": "bgd16685"
+"n": "bgd16685",
+"round": 3
 },
 {
 "slug": "/article/n/k-voprosu-uchastiya-zaschitnika-i-predstavitelya-v-proizvodstve-po-delu-ob-administrativnom-pravonarushenii",
@@ -1796,7 +1809,8 @@
 ],
 "sim": 0.751,
 "cross": true,
-"n": "bg02b0e8"
+"n": "bg02b0e8",
+"round": 3
 },
 {
 "slug": "/article/n/deyatelnost-rukovoditelya-sledstvennogo-organa-i-sledovatelya-po-ustraneniyu-obstoyatelstv-sposobstvovavshih-soversheniyu",
@@ -1815,7 +1829,8 @@
 ],
 "sim": 0.45,
 "cross": true,
-"n": "bge62222"
+"n": "bge62222",
+"round": 3
 },
 {
 "slug": "/article/n/prinesenie-prokurorom-protesta-na-postanovlenie-po-delu-ob-administrativnom-pravonarushenii",
@@ -1834,7 +1849,8 @@
 ],
 "sim": 0.879,
 "cross": false,
-"n": "bgfc07d3"
+"n": "bgfc07d3",
+"round": 3
 },
 {
 "slug": "/article/n/prakticheskie-aspekty-uchastiya-prokurora-v-proizvodstve-po-delam-ob-administrativnyh-pravonarusheniyah",
@@ -1853,7 +1869,8 @@
 ],
 "sim": 0.828,
 "cross": false,
-"n": "bg47a9eb"
+"n": "bg47a9eb",
+"round": 3
 },
 {
 "slug": "/article/n/problemy-obrascheniya-k-ispolneniyu-opredeleniy-i-postanovleniy-suda-po-ugolovnym-delam-1",
@@ -1872,7 +1889,8 @@
 ],
 "sim": 0.487,
 "cross": false,
-"n": "bg68fa76"
+"n": "bg68fa76",
+"round": 3
 },
 {
 "slug": "/article/n/osobennosti-primeneniya-ch-1-st-19-3-koap-rf-pri-nepovinovenii-trebovaniyu-sotrudnika-patrulno-postovoy-sluzhby-politsii",
@@ -1891,7 +1909,8 @@
 ],
 "sim": 0.5,
 "cross": false,
-"n": "bgfedbbe"
+"n": "bgfedbbe",
+"round": 3
 },
 {
 "slug": "/article/n/sistematizatsiya-i-klassifikatsiya-printsipov-pravovogo-obespecheniya-ekologicheskoy-bezopasnosti-avtomobilnogo-transporta",
@@ -1910,7 +1929,8 @@
 ],
 "sim": 0.463,
 "cross": true,
-"n": "bg2b6403"
+"n": "bg2b6403",
+"round": 3
 },
 {
 "slug": "/article/n/pravovoy-status-elektronnogo-putevogo-lista-i-tsifrovyh-transportnyh-dokumentov-problemy-pravoprimeneniya-i-perspektivy-razvitiya",
@@ -1929,7 +1949,8 @@
 ],
 "sim": 0.486,
 "cross": false,
-"n": "bg426ad6"
+"n": "bg426ad6",
+"round": 3
 },
 {
 "slug": "/article/n/nedobrokachestvennyy-remont-transportnyh-sredstv-i-vypusk-ih-v-ekspluatatsiyu-s-tehnicheskimi-neispravnostyami-ugolovno-pravovoy-i",
@@ -1950,7 +1971,8 @@
 ],
 "sim": 0.48,
 "cross": false,
-"n": "bga80122"
+"n": "bga80122",
+"round": 3
 },
 {
 "slug": "/article/n/yuridicheskiy-analiz-priznakov-obektivnoy-storony-nedobrokachestvennogo-remonta-transportnyh-sredstv-i-vypuska-ih-v-ekspluatatsiyu",
@@ -1969,7 +1991,8 @@
 ],
 "sim": 0.327,
 "cross": false,
-"n": "bga0b5f6"
+"n": "bga0b5f6",
+"round": 3
 },
 {
 "slug": "/article/n/obespechenie-bezopasnosti-dorozhnogo-dvizheniya-perevozchikom-kak-uslovie-nadlezhaschego-okazaniya-uslug-po-perevozke-passazhirov",
@@ -1988,7 +2011,8 @@
 ],
 "sim": 0.346,
 "cross": false,
-"n": "bg4c753e"
+"n": "bg4c753e",
+"round": 3
 },
 {
 "slug": "/article/n/melkoe-vzyatochnichestvo-st-291-2-uk-rf-voprosy-effektivnosti-pravovoy-normy",
@@ -2007,7 +2031,8 @@
 ],
 "sim": 0.519,
 "cross": false,
-"n": "bg661964"
+"n": "bg661964",
+"round": 3
 },
 {
 "slug": "/article/n/razgranichenie-otvetstvennosti-za-melkoe-vzyatochnichestvo-kak-sposob-sovershenstvovaniya-protivodeystviya-korruptsii",
@@ -2026,7 +2051,8 @@
 ],
 "sim": 0.529,
 "cross": false,
-"n": "bg1ac5e9"
+"n": "bg1ac5e9",
+"round": 3
 },
 {
 "slug": "/article/n/aktualnye-voprosy-razgranicheniya-institutov-prichineniya-vreda-pri-zaderzhanii-litsa-sovershivshego-prestuplenie-i-neobhodimoy",
@@ -2045,7 +2071,8 @@
 ],
 "sim": 0.566,
 "cross": false,
-"n": "bge6cf63"
+"n": "bge6cf63",
+"round": 3
 },
 {
 "slug": "/article/n/uvedomlenie-federalnym-gosudarstvennym-sluzhaschim-o-faktah-skloneniya-k-soversheniyu-korruptsionnyh-prestupleniy-problemy",
@@ -2064,7 +2091,8 @@
 ],
 "sim": 0.492,
 "cross": false,
-"n": "bg0656f8"
+"n": "bg0656f8",
+"round": 3
 },
 {
 "slug": "/article/n/zakonomernosti-izmeneniya-skorosti-transportnyh-potokov-v-gorodah",
@@ -2083,7 +2111,8 @@
 ],
 "sim": 0.36,
 "cross": false,
-"n": "bgf7cbd8"
+"n": "bgf7cbd8",
+"round": 3
 },
 {
 "slug": "/article/n/voprosy-pravoprimenitelnoy-praktiki-rassmotreniya-obrascheniy-grazhdan-organami-vnutrennih-del",
@@ -2102,7 +2131,8 @@
 ],
 "sim": 0.625,
 "cross": false,
-"n": "bgf7284a"
+"n": "bgf7284a",
+"round": 3
 },
 {
 "slug": "/article/n/sovershenstvovanie-tehnicheskogo-obsluzhivaniya-i-remonta-bronirovannyh-transportnyh-sredstv-vng-rf-v-usloviyah-gorodskogo-boya",
@@ -2121,7 +2151,8 @@
 ],
 "sim": 0.451,
 "cross": false,
-"n": "bg77f658"
+"n": "bg77f658",
+"round": 3
 },
 {
 "slug": "/article/n/bezopasnost-i-profilaktika-detskogo-dorozhno-transportnogo-travmatizma",
@@ -2140,7 +2171,8 @@
 ],
 "sim": 0.472,
 "cross": false,
-"n": "bg9e648b"
+"n": "bg9e648b",
+"round": 3
 },
 {
 "slug": "/article/n/k-voprosu-o-sisteme-otvetstvennosti-za-narushenie-byudzhetnogo-zakonodatelstva-v-rossiyskoy-federatsii",
@@ -2159,7 +2191,8 @@
 ],
 "sim": 0.583,
 "cross": false,
-"n": "bg6e768b"
+"n": "bg6e768b",
+"round": 3
 },
 {
 "slug": "/article/n/sravnitelno-pravovoy-analiz-administrativnoy-i-byudzhetnoy-otvetstvennosti-byudzhetnaya-otvetstvennost-v-sisteme-fsin",
@@ -2178,7 +2211,8 @@
 ],
 "sim": 0.465,
 "cross": false,
-"n": "bg975c19"
+"n": "bg975c19",
+"round": 3
 },
 {
 "slug": "/article/n/aktualnye-aspekty-fiksatsii-narusheniya-tishiny-i-pokoya-grazhdan",
@@ -2197,7 +2231,8 @@
 ],
 "sim": 0.653,
 "cross": true,
-"n": "bgb1720a"
+"n": "bgb1720a",
+"round": 3
 },
 {
 "slug": "/article/n/administrativnaya-otvetstvennost-za-razmeschenie-transportnogo-sredstva-na-gazonah-problemy-sootnosheniya-federalnogo-i",
@@ -2216,7 +2251,8 @@
 ],
 "sim": 0.464,
 "cross": true,
-"n": "bgb67830"
+"n": "bgb67830",
+"round": 3
 },
 {
 "slug": "/article/n/otkaz-ot-prohozhdeniya-meditsinskogo-osvidetelstvovaniya-na-sostoyanie-opyaneniya-kak-samostoyatelnyy-sostav-administrativnogo",
@@ -2235,7 +2271,8 @@
 ],
 "sim": 0.482,
 "cross": false,
-"n": "bg70af80"
+"n": "bg70af80",
+"round": 3
 },
 {
 "slug": "/article/n/postanovlenie-plenuma-verhovnogo-suda-rossiyskoy-federatsii-na-primere-st-264-uk-rf-znachenie-problemy-perspektivy",
@@ -2254,7 +2291,8 @@
 ],
 "sim": 0.468,
 "cross": false,
-"n": "bga2e631"
+"n": "bga2e631",
+"round": 3
 },
 {
 "slug": "/article/n/vozmeschenie-tsifrovyh-ubytkov-i-kompensatsiya-moralnogo-vreda-prichinennogo-v-tsifrovoy-srede-voprosy-vliyaniya-otsenochnyh",
@@ -2273,7 +2311,8 @@
 ],
 "sim": 0.67,
 "cross": false,
-"n": "bg3eda63"
+"n": "bg3eda63",
+"round": 3
 },
 {
 "slug": "/article/n/dostatochno-li-zakrepleniya-v-deystvuyuschem-zakonodatelstve-institutov-vozmescheniya-ubytkov-i-kompensatsii-moralnogo-vreda-cherez",
@@ -2292,7 +2331,8 @@
 ],
 "sim": 0.489,
 "cross": false,
-"n": "bgefe038"
+"n": "bgefe038",
+"round": 3
 },
 {
 "slug": "/article/n/osobennosti-administrativnyh-nakazaniy-za-pravonarusheniya-v-oblasti-dorozhnogo-dvizheniya",
@@ -2311,7 +2351,8 @@
 ],
 "sim": 0.468,
 "cross": true,
-"n": "bge23def"
+"n": "bge23def",
+"round": 3
 },
 {
 "slug": "/article/n/predstavlenie-prokurora-kak-akt-reagirovaniya-na-narushenie-zakona-1",
@@ -2330,7 +2371,8 @@
 ],
 "sim": 0.477,
 "cross": false,
-"n": "bg7d4562"
+"n": "bg7d4562",
+"round": 3
 },
 {
 "slug": "/article/n/problema-razgranicheniya-kompetentsii-mezhdu-arbitrazhnymi-sudami-i-sudami-obschey-yurisdiktsii-po-delam-ob-administrativnyh",
@@ -2349,7 +2391,8 @@
 ],
 "sim": 0.555,
 "cross": false,
-"n": "bg84ec1e"
+"n": "bg84ec1e",
+"round": 3
 },
 {
 "slug": "/article/n/esche-raz-o-korruptsionnom-distsiplinarnom-pravonarushenii-i-voprosah-uvolneniya-po-utrate-doveriya-gossluzhaschego",
@@ -2368,7 +2411,8 @@
 ],
 "sim": 0.451,
 "cross": false,
-"n": "bgf0e87c"
+"n": "bgf0e87c",
+"round": 3
 },
 {
 "slug": "/article/n/analiz-polnomochiy-prokurora-v-ugolovnom-protsesse-i-v-proizvodstve-po-delam-ob-administrativnyh-pravonarusheniyah",
@@ -2387,7 +2431,8 @@
 ],
 "sim": 0.697,
 "cross": false,
-"n": "bgc75a90"
+"n": "bgc75a90",
+"round": 3
 },
 {
 "slug": "/article/n/k-voprosu-o-nekotoryh-polnomochiyah-prokurora-v-ugolovnom-protsesse-i-proizvodstve-po-delam-ob-administrativnyh-pravonarusheniyah-1",
@@ -2406,7 +2451,8 @@
 ],
 "sim": 0.695,
 "cross": false,
-"n": "bgb9888e"
+"n": "bgb9888e",
+"round": 3
 },
 {
 "slug": "/article/n/problemy-obrascheniya-k-ispolneniyu-opredeleniy-i-postanovleniy-suda-po-ugolovnym-delam",
@@ -2425,7 +2471,8 @@
 ],
 "sim": 0.489,
 "cross": false,
-"n": "bg3a08c1"
+"n": "bg3a08c1",
+"round": 3
 },
 {
 "slug": "/article/n/aktualnye-voprosy-otvetstvennosti-za-netselevoe-ispolzovanie-byudzhetnyh-sredstv",
@@ -2444,7 +2491,8 @@
 ],
 "sim": 0.457,
 "cross": false,
-"n": "bgd2daab"
+"n": "bgd2daab",
+"round": 3
 },
 {
 "slug": "/article/n/znachenie-sudebnoy-praktiki-kak-istochnika-v-regulirovanii-instituta-kompensatsii-moralnogo-vreda",
@@ -2463,7 +2511,8 @@
 ],
 "sim": 0.45,
 "cross": false,
-"n": "bgbb8e78"
+"n": "bgbb8e78",
+"round": 3
 },
 {
 "slug": "/article/n/vozmeschenie-moralnogo-vreda-prichinennogo-prestupleniem",
@@ -2482,6 +2531,7 @@
 ],
 "sim": 0.612,
 "cross": true,
-"n": "bgd0384e"
+"n": "bgd0384e",
+"round": 3
 }
 ]
