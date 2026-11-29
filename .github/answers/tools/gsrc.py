@@ -199,3 +199,15 @@ def qmap(a, b, base='Деятельность Госавтоинспекции/2
             e = s.find('\n**', m.end()); blk = s[m.end():e if e > 0 else m.end() + 3000]
             items = [x.strip()[2:] for x in blk.split('\n') if x.strip().startswith('- ')]
             print('%s %d: %s' % (tag, n, ' ¦ '.join(i[:110] for i in items)))
+
+
+def spt(key, n, mx=9000):
+    """Пункт n акта со сквозной нумерацией пунктов (Стратегия № 841 и подобные): от ' n. А' до ' n+1. А'."""
+    S = load(key)
+    ms = [m.start() for m in re.finditer(r' %d\. [А-ЯЁ]' % n, S)]
+    ms2 = [m.start() for m in re.finditer(r' %d\. [А-ЯЁ]' % (n + 1), S)]
+    for a in ms:
+        b = [x for x in ms2 if x > a]
+        if b and b[0] - a < mx:
+            return S[a:b[0]].strip()
+    return S[ms[-1]:ms[-1] + 1500].strip() if ms else '??'
