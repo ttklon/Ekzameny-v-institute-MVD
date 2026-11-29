@@ -13,30 +13,33 @@ def secs(p): return 'все' if p == ['*'] else ', '.join(p)
 def nwords(n, a, b, c):
     return a if n % 10 == 1 and n % 100 != 11 else b if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else c
 MORE_DATE = '29.11.2026'
-def more_stat(d):
+def more_stat(d, add):
     import more
     sel = json.load(open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), encoding='utf-8')); unc = sum(1 for l in open(os.path.join(HERE, 'more_unc_%s.txt' % d), encoding='utf-8') if l.strip())
-    nq = nrows = 0
-    for i in range(1, more.NSH[d] + 1):
-        nq += sum(1 for l in open(os.path.join(HERE, 'cyber_q2_%s%d.txt' % (d, i)), encoding='utf-8') if l.strip())
-        nrows += sum(1 for l in open(os.path.join(HERE, 'cyber2_%s%d.tsv' % (d, i)), encoding='utf-8') if l.strip())
+    cnt = lambda pat: sum(1 for i in range(1, more.NSH[d] + 1) for l in open(os.path.join(HERE, pat % (d, i)), encoding='utf-8') if l.strip())
+    other = sum(1 for f in more.OTHER for l in open(os.path.join(more.DL, f), encoding='utf-8') if l.strip() and l.count('\t') >= 7)
     fail = json.load(open(os.path.join(HERE, 'more_fail.json'), encoding='utf-8')).get(d, [])
-    return dict(sel=len(sel), unc=unc, nq=nq, nrows=nrows, drop=len(more.DROP2[d]), fail=fail, cross=sum(1 for c in sel if c.get('cross')),
-                old=sum(1 for l in open(os.path.join(HERE, 'cyber_%s.tsv' % d), encoding='utf-8') if l.strip()), qs=len({n for c in sel if c['n'][2:] not in more.DROP2[d] and c['n'] not in {x[0] for x in fail} for n in c['q']}))
+    return dict(sel=len(sel), unc=unc, nq2=cnt('cyber_q2_%s%d.txt'), nr2=cnt('cyber2_%s%d.tsv'), nq3=cnt('cyber_q3_%s%d.txt'), nr3=cnt('cyber3_%s%d.tsv'), other=other, drop=len(more.DROP2[d]), fail=fail,
+                old=sum(1 for l in open(os.path.join(HERE, 'cyber_%s.tsv' % d), encoding='utf-8') if l.strip()), qs=len({n for m in add for n in m['q']}),
+                byround=collections.Counter(m.get('round', 2) for m in add))
 def more_text(d, add):
-    t = more_stat(d)
-    return ('Добор %s. Статьи искались уже не по разделам, а по отдельным вопросам — по тем %d, к которым привязка (`Учебные и научные материалы по вопросам.md`) не нашла ни одного материала. '
-            'По теме каждого такого вопроса сделан запрос на cyberleninka.ru (запросов — %d, записей 2023–2026 годов в ответ — %d). Кроме того, заново просмотрены ответы поиска этапа 4 (записей — %d): статьи, которые тогда не были отобраны, сравнены с этими же вопросами. '
+    t = more_stat(d, add); r = t['byround']
+    return ('Добор %s. Статьи искались уже не по разделам, а по отдельным вопросам — по тем %d, к которым привязка (`Учебные и научные материалы по вопросам.md`) не нашла ни одного материала. Сделано три захода. '
+            'Первый: по теме каждого такого вопроса — запрос на cyberleninka.ru (запросов — %d, записей 2023–2026 годов в ответ — %d); заново просмотрены и ответы поиска этапа 4 (записей — %d): статьи, которые тогда не были отобраны, сравнены с этими же вопросами. '
+            'Второй: для вопросов, оставшихся без материалов, — запросы по отдельным предложениям вопроса и по номеру статьи кодекса (запросов — %d, записей в ответ — %d). '
+            'Третий: с оставшимися вопросами сравнены ответы поиска статей, сохранённые при сборе баз других дисциплин этого хранилища (записей — %d; тот же сайт, те же годы). '
             'Статья бралась, если её название и аннотация совпадают со словами вопроса и слово из темы вопроса есть в самом названии; для статьи, найденной по запросу другого вопроса, порог совпадения выше. '
-            'На один вопрос — не более двух статей. Программа отобрала %d %s (из них %d — не по запросу своего вопроса); названия просмотрены в паре с вопросом, %d %s; в папку добавлено **%d %s** к %d %s. '
+            'На один вопрос за один заход — не более двух статей. Всего программа отобрала %d %s; названия просмотрены в паре с вопросом, %d %s как посторонние; в папку добавлено **%d %s** к %d %s (по заходам: %d, %d и %d). '
             'В таблице НМ.2 они помечены «добор».'
-            % (MORE_DATE, t['unc'], t['nq'], t['nrows'], t['old'], t['sel'], nwords(t['sel'], 'статью', 'статьи', 'статей'), t['cross'], t['drop'], nwords(t['drop'], 'снята', 'сняты', 'снято'),
-               len(add), nwords(len(add), 'статья', 'статьи', 'статей'), t['qs'], nwords(t['qs'], 'вопросу', 'вопросам', 'вопросам')))
-def more_miss(d):
-    t = more_stat(d); left = t['unc'] - t['qs']
+            % (MORE_DATE, t['unc'], t['nq2'], t['nr2'], t['old'], t['nq3'], t['nr3'], t['other'], t['sel'], nwords(t['sel'], 'статью', 'статьи', 'статей'), t['drop'], nwords(t['drop'], 'снята', 'сняты', 'снято'),
+               len(add), nwords(len(add), 'статья', 'статьи', 'статей'), t['qs'], nwords(t['qs'], 'вопросу', 'вопросам', 'вопросам'), r[2], r[3], r[4]))
+def more_miss(d, add):
+    t = more_stat(d, add); left = t['unc'] - t['qs']
     s = ('- Добор дал статьи к %d из %d вопросов без материалов. По остальным %d статьи 2023 года и новее, проходящей отбор, на cyberleninka.ru не нашлось: поиск возвращал статьи по соседним темам или по другой сфере. '
-         'Это прежде всего вопросы о порядке действий сотрудника и наряда, о содержании конкретных актов и о судебной практике. Запросы и ответы поиска — `cyber_q2_*.txt` и `cyber2_*.tsv`, отбор — `more.py` в `.github/downloader/books/`.' % (t['qs'], t['unc'], left))
+         'Это прежде всего вопросы о порядке действий сотрудника и наряда, о содержании конкретных актов и о судебной практике. Запросы и ответы поиска — `cyber_q2_*.txt`, `cyber_q3_*.txt`, `cyber2_*.tsv`, `cyber3_*.tsv`, отбор — `more.py` в `.github/downloader/books/`.' % (t['qs'], t['unc'], left))
+    s += (' Доля снятых после просмотра велика (%d из %d): программа часто подбирала статью из другой отрасли с теми же словами — уголовный процесс вместо производства по делам об административных правонарушениях, трудовое право вместо службы в органах внутренних дел.' % (t['drop'], t['sel']))
     if t['fail']: s += ' Не взято после загрузки — %d: %s.' % (len(t['fail']), '; '.join('«%s» (%s)' % (x[2][:1] + x[2][1:].lower(), x[1]) for x in t['fail']))
+    s += '\n- Открытый поиск учебных изданий и обзоров вне электронной библиотеки и cyberleninka.ru (66 запросов через поисковые системы, список — `ddg_q_more.txt`, ответ — `ddg_more.tsv`) ничего не дал: поисковая система вернула загрузчику посторонние адреса, ни одного файла издания среди них нет.'
     return s
 def registry():
     man = json.load(open(P.MAN, encoding='utf-8'))
@@ -85,7 +88,7 @@ def registry():
         o.append('- Статьи, которых нет на cyberleninka.ru (elibrary.ru, платные журналы), — не искались: загрузчику доступен только этот открытый архив.')
         f = fails.get(d, {})
         o.append('- После просмотра названий снято %d %s из %d отобранных программой: другая сфера или другое ведомство, повтор той же статьи. Перечень — `DROP_ART` в `.github/downloader/books/sci_place.py`.' % (len(P.DROP_ART[d]), nwords(len(P.DROP_ART[d]), 'статья', 'статьи', 'статей'), len(sel)))
-        if add: o.append(more_miss(d))
+        if add: o.append(more_miss(d, add))
         if f.get('fail'): o.append('- Не взято после загрузки — %d %s: %s. Список — `.github/downloader/books/sci_fail.json`.' % (f['fail'], nwords(f['fail'], 'статья', 'статьи', 'статей'), f.get('why', '')))
         if NOQ[d]: o.append('- По запросам %s подходящих статей 2023 года и новее не нашлось.' % '; '.join('«%s»' % q for q in NOQ[d]))
         cnt = collections.Counter(p for m in art for p in m[d]); weak = [n for n, _ in P.PARTS[d] if cnt[n] < 10]
