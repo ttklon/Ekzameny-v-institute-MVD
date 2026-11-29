@@ -15,14 +15,19 @@ NSH = {'g': 3, 's': 3}           # на сколько заданий делит
 DEBUG = bool(os.environ.get('MORE_DEBUG'))
 PER_Q = 2                        # статей на один вопрос
 T_SEL = 0.30                     # порог сходства названия и аннотации с вопросом; отобранное затем просматривается глазами (DROP2)
+T_CROSS = 0.15                   # надбавка к порогу, если статья найдена не по запросу этого вопроса, а по другому запросу (в том числе на этапе 4)
 T_NOCTX = {'g': 0.45, 's': 0.50}  # то же для статей, у которых нет признака дисциплины или правовой темы (общая тема: досмотр, взятка; техника, организация движения)
 GEN = [(r'подразделени\w+ собственной безопасности', 'органов внутренних дел'), (r'сотрудник\w* подразделени\w+ собственной безопасности', 'сотрудников органов внутренних дел')]
 LEAD = re.compile(r'^(судебная практика|практика судов|позиции? (конституционного|верховного) суда( российской федерации)?|разъяснения пленума верховного суда( российской федерации)?)\s+(по (делам|искам|спорам|жалобам|вопросам)\s+)?(о|об|по)?\s*', re.I)
 # снято после просмотра названий (шесть знаков ключа): другая сфера или ведомство, техническая или слишком общая статья, с вопросом совпали только слова
-DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375'.split(),
-         's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769'.split()}
+DROP2 = {'g': '4f5787 cce647 0fbbdf 871c2b 3a8375 20a7d9 c9ff16 35a1cf 0423f7 a1c74a c633d6 e84e63 1fe3db'.split(),
+         's': '043b49 215e8a a73fe9 127c1e 39c171 ed69ed a9080f a7f09c 55dbfc 043455 d12252 46b006 8deaef 2be889 7be0a9 add274 576ff0 6c4cc2 2e1d0d 9feeee da7769
+               a1548e 0a0eff e725b4 2468f2 921495 98ae71 26ce6f 1a9b51 72e608 5ba42f 2a07c7'.split()}
 def uncovered(d):
-    qs, parts = byq.questions(d); have = {x['q'] for x in json.load(open(os.path.join(HERE, 'byq_%s.json' % d), encoding='utf-8'))}
+    qs, parts = byq.questions(d); fx = os.path.join(HERE, 'more_unc_%s.txt' % d)
+    if os.path.exists(fx):                      # список зафиксирован на момент добора: после добора привязка пересчитывается
+        keep = {int(l) for l in open(fx, encoding='utf-8') if l.strip()}; return [q for q in qs if q['n'] in keep], qs
+    have = {x['q'] for x in json.load(open(os.path.join(HERE, 'byq_%s.json' % d), encoding='utf-8'))}
     return [q for q in qs if q['n'] not in have], qs
 def query(text):
     """Поисковый запрос из вопроса: тема до двоеточия, без скобок и вводных слов, не длиннее 12 слов."""
@@ -64,6 +69,8 @@ def select():
     for d in 'gs':
         rows = results(d)
         if not rows: print(d, 'нет результатов поиска'); continue
+        # ответы поиска этапа 4 (по разделам): из них берётся то, что тогда не отбиралось, и сравнивается со всеми вопросами без материалов
+        rows += [l.rstrip('\n').split('\t')[:8] + ['этап 4'] for l in open(os.path.join(HERE, 'cyber_%s.tsv' % d), encoding='utf-8') if l.strip()]
         unc, qs = uncovered(d); byn = {q['n']: q for q in qs}; st = collections.Counter(); errs = [r for r in rows if len(r) > 1 and r[1] == 'ОШИБКА']
         for q in qs:
             q['terms'] = sorted(set(byq.tokens(q['text']))); q['head'] = set(byq.tokens(byq.head(q['text'])))
@@ -74,7 +81,7 @@ def select():
         arts = {}; hits = collections.defaultdict(set); seen_t = {}
         for r in rows:
             if len(r) < 8 or r[1] == 'ОШИБКА': continue
-            tag, year, vak, journal, authors, title, link, abstr = r[:8]; st['строк'] += 1
+            tag, year, vak, journal, authors, title, link, abstr = r[:8]; own_q = r[-1] != 'этап 4'; st['строк' if own_q else 'строк этапа 4'] += 1
             if not link or not authors.strip(): continue
             if link in old: st['уже отбиралась на этапе 4'] += 1; continue
             tl = title.lower().replace('ё', 'е'); al = abstr.lower().replace('ё', 'е')
@@ -89,33 +96,35 @@ def select():
                 if nt in seen_t and seen_t[nt] != link: st['повтор названия'] += 1; continue
                 seen_t[nt] = link
                 arts[link] = dict(slug=link, year=year, vak=bool(vak), journal=journal, authors=authors, title=title, ann=abstr[:300], own=set(byq.tokens(title)), ext=set(byq.tokens(abstr)), ctx=ctx and legal)
-            hits[int(tag)].add(link)
+            if own_q: hits[int(tag)].add(link)
         df = collections.Counter(t for a in arts.values() for t in a['own'] | a['ext']); n = len(arts) or 1
         idf = lambda t: math.log(1 + (n - df.get(t, 0) + 0.5) / (df.get(t, 0) + 0.5))
         for a in arts.values():
             w = {t: 0.35 for t in a['ext']}; w.update({t: 1.0 for t in a['own']}); a['w'] = {t: x * idf(t) * (byq.SW if t in byq.STRUCT else 1.0) for t, x in w.items()}
             a['norm'] = math.sqrt(sum(x * x for x in a['w'].values())) or 1.0
         chosen = collections.OrderedDict(); perq = {}; ALL = []
-        for qn in sorted(hits):
+        for qn in sorted(q['n'] for q in unc):
             q = byn[qn]; qv = {t: idf(t) * (1.0 if t in q['head'] else 0.3) * qw[t] * (byq.SW if t in byq.STRUCT else 1.0) for t in q['terms']}
             qn_ = math.sqrt(sum(x * x for t, x in qv.items() if t in q['head'])) or 1.0; cand = []
-            for link in hits[qn]:
-                a = arts[link]; sh = [t for t in qv if t in a['w']]
+            for link, a in arts.items():
+                own = link in hits[qn]; sh = [t for t in qv if t in a['w']]
                 if not sh or (all(t in byq.STRUCT for t in sh) and len(sh) < 3): continue
                 # слова темы вопроса должны быть в названии: совпадения с одной аннотацией мало
                 if not any(t in a['own'] and t not in byq.STRUCT for t in q['head']): continue
                 sim = min(1.0, sum(qv[t] * a['w'][t] for t in sh) / (qn_ * a['norm']))
-                if sim >= (T_SEL if a['ctx'] else T_NOCTX[d]) or (DEBUG and sim >= 0.25): cand.append((sim + (0.02 if a['vak'] else 0) + {'2026': 0.02, '2025': 0.02, '2024': 0.01}.get(a['year'], 0), sim, link))
-            cand.sort(reverse=True); perq[qn] = cand[:PER_Q]; ALL.extend((sim, qn, link, arts[link]['ctx']) for _, sim, link in cand)
-            for _, sim, link in cand[:PER_Q]:
-                c = chosen.setdefault(link, dict({k: arts[link][k] for k in ('slug', 'year', 'vak', 'journal', 'authors', 'title', 'ann', 'ctx')}, t=[], q=[], sim=0))
+                if sim >= (T_SEL if a['ctx'] else T_NOCTX[d]) + (0 if own else T_CROSS): cand.append((own, sim + (0.02 if a['vak'] else 0) + {'2026': 0.02, '2025': 0.02, '2024': 0.01}.get(a['year'], 0), sim, link))
+            cand.sort(reverse=True); perq[qn] = cand[:PER_Q]; ALL.extend((sim, qn, link, arts[link]['ctx']) for _, _, sim, link in cand)
+            for own, _, sim, link in cand[:PER_Q]:
+                c = chosen.setdefault(link, dict({k: arts[link][k] for k in ('slug', 'year', 'vak', 'journal', 'authors', 'title', 'ann', 'ctx')}, t=[], q=[], sim=0, cross=not own))
                 if q['part'] not in c['t']: c['t'].append(q['part'])
                 c['q'].append(qn); c['sim'] = max(c['sim'], round(sim, 3))
-        sel = []
+        # отбор накопительный: отобранное при прежних запусках остаётся как было, новое добавляется в конец
+        fp = os.path.join(HERE, 'cyber_%s_selected2.json' % d); sel = json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else []; was = {c['slug'] for c in sel}
         for link, c in chosen.items():
+            if link in was: continue
             c['n'] = 'b' + d + hashlib.sha1(link.encode('utf-8')).hexdigest()[:6]; sel.append(c)
         json.dump(sel, open(os.path.join(HERE, 'cyber_%s_selected2.json' % d), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        got = sum(1 for qn in perq if perq[qn])
+        got = len({n for c in sel for n in c['q']})
         if DEBUG: json.dump([(a, b, arts[c]['title'], e) for a, b, c, e in ALL], open('/tmp/all_%s.json' % d, 'w', encoding='utf-8'), ensure_ascii=False)
         print(d.upper(), 'вопросов без материалов', len(unc), '; запросов с ответом', len({r[0] for r in rows}), '; ошибок поиска', len(errs), '; строк', st['строк'], dict(st))
         print('  прошло фильтры статей', len(arts), '; отобрано', len(sel), '(ВАК %d)' % sum(c['vak'] for c in sel), 'по годам', dict(sorted(collections.Counter(c['year'] for c in sel).items())), '; вопросов со статьёй', got, 'из', len(unc))
