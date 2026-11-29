@@ -428,11 +428,12 @@ WEB_BOX = [('meganorm.ru', r'<div[^>]*class="contener_doc"'), ('eccis.org', r'<d
            ('xn--b1aew.xn--p1ai', r'<div[^>]*class="article[^"]*"'),
            ('legalacts.ru', r'<div[^>]*class="main-center-block[^"]*"'), ('rulaws.ru', r'<div[^>]*(?:id="doc"|class="[^"]*\bdoc\b[^"]*")'),
            ('garant.ru', r'<div[^>]*id="doc_content"'),
+           ('web.archive.org', r'<div[^>]*class="textDoc"'),      # архивные копии страниц docs.cntd.ru (прежняя вёрстка сайта)
            ('e-ecolog.ru', r'<div[^>]*class="(?:document|doc-text|content)[^"]*"')]
 
 
 # сайты, оформление которых при печати мешает (пустые страницы, поля): печатается только текст блока
-WEB_PLAIN = ('eccis.org', 'xn--b1aew.xn--p1ai', 'garant.ru')
+WEB_PLAIN = ('eccis.org', 'xn--b1aew.xn--p1ai', 'garant.ru', 'web.archive.org')
 
 
 def web_block(page, rx):
