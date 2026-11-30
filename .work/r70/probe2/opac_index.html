@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />	<title>
+		Электронный каталог -Поиск- Absopac	</title>
+	<link href="/opac/app/webroot/favicon.ico" type="image/x-icon" rel="icon" /><link href="/opac/app/webroot/favicon.ico" type="image/x-icon" rel="shortcut icon" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/cake.generic.my.css" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/style.css" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/tables.css" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/print.css" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/search_forms.css" /><link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/search_forms.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/ext.ext-all.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/ext.examples.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/tables.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/modal.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/jquery.autocomplete.css" />
+	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/jquery.treeview.css" />
+	<script type="text/javascript" src="/opac/app/webroot/js/prototype.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/ext-jquery-adapter.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/ext-all.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.simplemodal.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.form.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.autocomplete.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.treeview.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/strings.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/PagingStore.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/ext-lang-ru.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/i18n/i18n.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/i18n/rus.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/tooltips.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/my.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/search_form_control.js"></script>
+	<script type="text/javascript" src="/opac/app/webroot/js/jquery.tabs.js"></script><script type="text/javascript" src="/opac/app/webroot/js/img.js"></script></head>
+<body><div id="wrap">
+
+	<div id="header">
+		<div style="float: left;">
+			<h1><a href="#">Электронный каталог</a></h1>
+			<div style="float: left; font-size: 20px;margin: 2px 8px;"><a href="/opac/index.php?url=/zoom" title="Масштаб 200% / нормальный">&#128083;</a></div>			<div class="languages" style="margin-top: 10px; float: left; background-color:#FFFFFF;">
+				<a href="/opac/index.php?url=/languages/switchLanguage/lang:eng">eng</a>|<a href="/opac/index.php?url=/languages/switchLanguage/lang:rus">rus</a>		 	</div>
+		</div>
+		<div class="box"><strong>Библиотека СибЮИ МВД России</strong></div>
+	</div>
+	
+	<div id="content">
+	
+		<div id="left">
+			<h2>Поиск : </h2>
+			<div class="box"><ul>
+
+	<li><a href="/opac/index.php?url=/books/new_arrivals/">Новые поступления</a></li>
+
+			<li><a href="/opac/index.php?url=/SearchForms/index/1">Простой поиск</a></li>
+	
+
+			<li><a href="/opac/index.php?url=/SearchForms/index/2">Расширенный поиск</a></li>
+	
+			<li><a href="/opac/index.php?url=/SearchForms/search">Поиск одной строкой</a></li>
+	
+			<li><a href="/opac/index.php?url=/SearchForms/discovery">Дискавери</a></li>
+	
+	
+	<li class="general-menu-separator"><hr/></li>
+	<li><a href="/opac/index.php?url=/auteurs">Авторы</a></li>
+	<li><a href="/opac/index.php?url=/editeurs">Издательства</a></li>
+	<li><a href="/opac/index.php?url=/collections">Серии</a></li>
+	<li><a href="/opac/index.php?url=/Matieres">Тезаурус (Рубрики)</a></li>
+	
+
+	
+
+	
+
+    <li class="general-menu-separator"><hr/></li>
+    <li>
+        <span class="ko-menu-label">Учебная литература:</span>
+        <ul><li><a href="/opac/index.php?url=/KnigobMatieres">По дисциплинам</a></li><li><a href="/opac/index.php?url=/Professions">По специальностям</a></li><li><a href="/opac/index.php?url=/Specialities">По специализациям</a></li></ul>            </li>
+
+	
+
+	<li class="general-menu-separator"><hr/></li>
+	
+		
+					
+			<li><a href="/opac/index.php?url=/help/index/">Помощь</a></li>
+		</ul></div>
+<h2>Личный кабинет : </h2>
+			<div class="box"><div class="loginForm">
+    <form action="/opac/index.php?url=/users/login" target="_blank" style="text-align:left" id="UserLoginForm" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST" /></div><label for="UserCodbarU">Штрих-код</label><input name="data[User][CodbarU]" type="text" maxlength="40" id="UserCodbarU" /><br/><label for="UserMotPasse">Пароль</label><input type="password" name="data[User][MotPasse]" id="UserMotPasse" /><div class="buttons"><div class="submit"><input type="submit" value="Войти" /></div></div></form></div></div>
+			
+			
+		</div>
+		
+		<div id="right">
+			<div class="contentleft">
+				<h2>Электронный каталог: Поиск</h2>
+				<div class="contentleftbox"><script type="text/javascript">
+//<![CDATA[
+isbdUrl = "\/opac\/index.php?url=\/notices\/getIsbdAjax";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+exempUrl = "\/opac\/index.php?url=\/notices\/getExemplaires";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+reservUrl = "\/opac\/index.php?url=\/reservations\/add";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+liensUrl = "\/opac\/index.php?url=\/notices\/getLiens";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+horliensUrl = "\/opac\/index.php?url=\/notices\/getHorLiens";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+noticeUrl = "\/opac\/index.php?url=\/notices\/index";
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+jQuery.noConflict(); $j = jQuery
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+var gridColumns ={"1":"Titre","2":"Auteur","4":"Date","5":"Cote","6":"Categ","7":"total","9":"pretable","13":"noticeAnnexe"}
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+var printClaim =''
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+
+function GetFullTextUrl(IdNotice, SourceName, DetailPageURL, HrefText) {
+	var fullLink = DetailPageURL.indexOf('http');	
+	
+	if(fullLink >-1){
+		return '<a href="'+DetailPageURL+'" target="_blank">'+ (HrefText ? HrefText : "Полный текст") +'</a>'
+	}
+	if (DetailPageURL != "") {
+		return "<a href=\"\/opac\/index.php?url=\/notices\/doRedirect\/IdNotice:{0}\/Source:{1}\/DetailPageURL:{2}\" target=\"_blank\">{3}<\/a>".format(IdNotice, SourceName, encodeURIComponent(DetailPageURL), (HrefText ? HrefText : "Полный текст"));
+	} else {
+		return "";
+	}
+}
+//]]>
+</script>
+<script>short_notice_moving_tab = 0;</script>
+<script type="text/javascript">
+//<![CDATA[
+
+	function help(action){
+		$j.ajax({
+  			url: 'index.php?url=/uhelp/'+action,
+  			success: function(data) {
+   				// $('.result').html(data);
+   				help = eval( '(' + data + ');' );
+    			alert(help.text);
+ 			 }
+		});
+  	}
+
+//]]>
+</script> 	<link rel="stylesheet" type="text/css" href="/opac/app/webroot/css/jquery.tabs.css" /> <!--	<a class="button" href="javascript:help('index')">справка</a> -->
+ 	<div id="container">
+	<!--<div id="search_info">-->
+	<ul class="tabs-nav">
+		<li><a id="new_search" href="#fragment-1"><span>Поиск</span></a></li>
+		<li><a id="search_history" href="#fragment-2"><span>История поисков</span></a></li>
+	</ul>
+		<!--</div>-->
+	<div id="fragment-1">
+	<div class="group" id="results_buttons" style="display: none">
+		<a class="button" href="javascript:back_to_search()">Уточнить поиск</a>		
+		<a class="button" href="javascript:new_search()">Новый поиск</a>
+				<a class="button" href="javascript:print()">Печать списка</a>
+		<a class="button" href="javascript:print_easy()">Печать упрощенного списка</a>
+	</div>
+	<div id="search_progress" style="display: none; z-index: 200; height: 100%;">
+		<div style="text-align: center;">
+		<br />
+		<p class='ChampSaisie' style="width: 100%;"> Производится поиск... пожалуйста, подождите.</p>
+		<br />
+		<img src="/opac/app/webroot/img/progress.gif" alt="" />		</div>
+	</div>
+<form action="/opac/index.php?url=/search_forms/simpleSearch" id="search_form" after="search_form_after()" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#search_form').submit( function() { 
+
+            function validate(inputs){
+                for (var i = 0; i < inputs.length; i++)
+                    if (inputs[i].value.length > 0)
+                        return true;
+                return false;
+            }
+
+            if (!validate(document.getElementsByClassName('ac_input')))
+                if (!validate(document.getElementsByClassName('betweenform'))){
+                    alert ('Введите хотя бы один критерий поиска!');
+                    return false;
+                }
+
+        jQuery('#search_form').ajaxSubmit({error:function(request, textStatus, errorThrown) {search_form_fail(request, textStatus, errorThrown)}, success:function(data, textStatus) {search_form_success(data)}, async:true, type:'post', url:'/opac/index.php?url=/SearchForms/simpleSearch', dataType:'xml'}); search_form_after();; return false;});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+function doSearchRequest() {
+ jQuery.ajax({error:function(request, textStatus, errorThrown) {search_form_fail(request, textStatus, errorThrown)}, success:function(data, textStatus) {search_form_success(data)}, async:true, type:'post', url:'/opac/index.php?url=/SearchForms/simpleSearch', dataType:'xml', data:doSearchRequest.arguments[0].data}); search_form_after();
+}
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('search_form'), 'submit', function(event) { addToHistory($('search_form'), Form.serialize('search_form')); }, false);
+//]]>
+</script><div>Введите параметры поиска и нажмите кнопку "Искать". При сокращении слова в поисковом запросе ставьте символ *</div><div class="input text"><select name="data[1][oper]" style="visibility: hidden;" id="1Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[1][field]" id="1Field">
+<option value="200_A" selected="selected">Заглавие</option>
+<option value="200_F">Автор</option>
+<option value="210_C">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="1Value"></label><input name="data[1][value]" type="text" tabindex="1" id="1Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#1Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#1Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('1Field'), 'change', function(event) { jQuery('#1Value').flushCache(); }, false);
+//]]>
+</script><img src="/opac/app/webroot/img/info.png" id="search_help" alt="" /><br /><div class="input text"><select name="data[2][oper]" id="2Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[2][field]" id="2Field">
+<option value="200_A">Заглавие</option>
+<option value="200_F" selected="selected">Автор</option>
+<option value="210_C">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="2Value"></label><input name="data[2][value]" type="text" tabindex="2" id="2Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#2Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#2Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('2Field'), 'change', function(event) { jQuery('#2Value').flushCache(); }, false);
+//]]>
+</script><br /><div class="input text"><select name="data[3][oper]" id="3Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[3][field]" id="3Field">
+<option value="200_A">Заглавие</option>
+<option value="200_F">Автор</option>
+<option value="210_C" selected="selected">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="3Value"></label><input name="data[3][value]" type="text" tabindex="3" id="3Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#3Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#3Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('3Field'), 'change', function(event) { jQuery('#3Value').flushCache(); }, false);
+//]]>
+</script><br /><div class="input text"><select name="data[4][oper]" id="4Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[4][field]" id="4Field">
+<option value="200_A">Заглавие</option>
+<option value="200_F">Автор</option>
+<option value="210_C">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET" selected="selected">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="4Value"></label><input name="data[4][value]" type="text" tabindex="4" id="4Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#4Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#4Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('4Field'), 'change', function(event) { jQuery('#4Value').flushCache(); }, false);
+//]]>
+</script><br /><div class="input text"><select name="data[5][oper]" id="5Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[5][field]" id="5Field">
+<option value="200_A">Заглавие</option>
+<option value="200_F">Автор</option>
+<option value="210_C">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A" selected="selected">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="5Value"></label><input name="data[5][value]" type="text" tabindex="5" id="5Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#5Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#5Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('5Field'), 'change', function(event) { jQuery('#5Value').flushCache(); }, false);
+//]]>
+</script><br /><div class="input text"><select name="data[6][oper]" id="6Oper">
+<option value="AND">И</option>
+<option value="OR">ИЛИ</option>
+<option value="NOT">НЕ</option>
+</select><select name="data[6][field]" id="6Field">
+<option value="200_A">Заглавие</option>
+<option value="200_F">Автор</option>
+<option value="210_C">Издательство</option>
+<option value="225_A">Серия</option>
+<option value="225_I">Подсерия</option>
+<option value="207_A">Номер (выпуска)</option>
+<option value="675_A">Таблица УДК	</option>
+<option value="902_A">Индекс ББК</option>
+<option value="901_A">Индекс УДК без таблицы</option>
+<option value="COTE">Полочный индекс</option>
+<option value="SUJET">Рубрика</option>
+<option value="CODBARE">Штрих-код</option>
+<option value="INVENTAIRE" selected="selected">Инвентарный N</option>
+<option value="101_A">Язык док-та</option>
+<option value="210_A">Место издания</option>
+<option value="RGNR_A">Литературный жанр</option>
+<option value="010_A">ISBN</option>
+<option value="IDTHESAURUS"></option>
+</select><label for="6Value"></label><input name="data[6][value]" type="text" tabindex="6" id="6Value" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#6Value').autocomplete('/opac/index.php?url=/SearchForms/autocomplete/source:default', {parse:function(data) {
+					//debugger;
+					return jQuery.map(data, function(row) {
+						return {
+							data: row,
+							value: row.value,
+							result: row.result
+						}
+					});
+					}, formatItem:function(item) {
+								return item.value;
+							}, dataType:'json', extraParams:{Field:function() { return $j('#6Field').val(); }}, selectFirst:false, delay:'400', cacheLength:''});
+//]]>
+</script><script type="text/javascript">
+//<![CDATA[
+Event.observe($('6Field'), 'change', function(event) { jQuery('#6Value').flushCache(); }, false);
+//]]>
+</script><br /><br />Год издания: <label for="between210DStart"> от: </label><input name="data[between][210_D][start]" type="text" class="betweenform" tabindex="6" id="between210DStart" /><label for="between210DEnd"> до: </label><input name="data[between][210_D][end]" type="text" class="betweenform" tabindex="7" id="between210DEnd" /><br /><ul><li><div><input type="hidden" name="data[exist][856_U]" id="exist856U_" value="0" /><input type="checkbox" name="data[exist][856_U]" value="1" id="exist856U" /><label for="exist856U" id="lbl_fullText">Документы с полным текстом</label></div></li>
+<!-- Дополнительные параметры поиска -->
+<li><br /><h4>Фильтр по типу документа: </h4></li><ul id="types"><li><div><input type="hidden" name="data[Notice][Categ][all]" id="NoticeCategAll_" value="0" /><input type="checkbox" name="data[Notice][Categ][all]" checked="checked" value="1" id="NoticeCategAll" /><label for="NoticeCategAll" id="lbl_allDocTypes">Все типы документов</label></div><ul><li><div><input type="hidden" name="data[Notice][Categ][1]" id="NoticeCateg1_" value="0" /><input type="checkbox" name="data[Notice][Categ][1]" value="1" id="NoticeCateg1" /><label for="NoticeCateg1">Книга (20462)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][4]" id="NoticeCateg4_" value="0" /><input type="checkbox" name="data[Notice][Categ][4]" value="1" id="NoticeCateg4" /><label for="NoticeCateg4">Периодическое издание (677)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][5]" id="NoticeCateg5_" value="0" /><input type="checkbox" name="data[Notice][Categ][5]" value="1" id="NoticeCateg5" /><label for="NoticeCateg5">Выпуск (17603)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][6]" id="NoticeCateg6_" value="0" /><input type="checkbox" name="data[Notice][Categ][6]" value="1" id="NoticeCateg6" /><label for="NoticeCateg6">Статья (7899)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][7]" id="NoticeCateg7_" value="0" /><input type="checkbox" name="data[Notice][Categ][7]" value="1" id="NoticeCateg7" /><label for="NoticeCateg7">Книга (аналит. описание) (4273)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][9]" id="NoticeCateg9_" value="0" /><input type="checkbox" name="data[Notice][Categ][9]" value="1" id="NoticeCateg9" /><label for="NoticeCateg9">Многотомник (28)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][30]" id="NoticeCateg30_" value="0" /><input type="checkbox" name="data[Notice][Categ][30]" value="1" id="NoticeCateg30" /><label for="NoticeCateg30">Электронный ресурс  (14224)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][31]" id="NoticeCateg31_" value="0" /><input type="checkbox" name="data[Notice][Categ][31]" value="1" id="NoticeCateg31" /><label for="NoticeCateg31">Электронный ресурс  (аналит. описание) (5562)</label></div></li>
+<li><div><input type="hidden" name="data[Notice][Categ][35]" id="NoticeCateg35_" value="0" /><input type="checkbox" name="data[Notice][Categ][35]" value="1" id="NoticeCateg35" /><label for="NoticeCateg35">Автореферат (1)</label></div></li>
+<div class="submit"><input id="submitbutton_top" class="submit" type="submit" value="Искать" /></div></ul>
+</ul>
+<script type="text/javascript">
+//<![CDATA[
+jQuery('#types').treeview({ collapsed: true })
+//]]>
+</script><li><br /><h4>Фильтр по филиалам: </h4></li><ul id="sources"><li><div><input type="hidden" name="data[libs][default][all]" id="libsDefaultAll_" value="0" /><input type="checkbox" name="data[libs][default][all]" checked="checked" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefaultAll" /><label for="libsDefaultAll"> Каталог</label></div><ul><li><div><input type="hidden" name="data[libs][default][10]" id="libsDefault10_" value="0" /><input type="checkbox" name="data[libs][default][10]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault10" /><label for="libsDefault10">кафедра криминалистики</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][6]" id="libsDefault6_" value="0" /><input type="checkbox" name="data[libs][default][6]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault6" /><label for="libsDefault6">н.аб</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][5]" id="libsDefault5_" value="0" /><input type="checkbox" name="data[libs][default][5]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault5" /><label for="libsDefault5">н.чз</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][9]" id="libsDefault9_" value="0" /><input type="checkbox" name="data[libs][default][9]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault9" /><label for="libsDefault9">Никарагуа</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][7]" id="libsDefault7_" value="0" /><input type="checkbox" name="data[libs][default][7]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault7" /><label for="libsDefault7">сбс</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][3]" id="libsDefault3_" value="0" /><input type="checkbox" name="data[libs][default][3]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault3" /><label for="libsDefault3">у.чз</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][4]" id="libsDefault4_" value="0" /><input type="checkbox" name="data[libs][default][4]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault4" /><label for="libsDefault4">уч.аб</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][2]" id="libsDefault2_" value="0" /><input type="checkbox" name="data[libs][default][2]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault2" /><label for="libsDefault2">фзо</label></div></li>
+<li><div><input type="hidden" name="data[libs][default][8]" id="libsDefault8_" value="0" /><input type="checkbox" name="data[libs][default][8]" onclick="selectLibFilials(&quot;default&quot;,this)" value="1" id="libsDefault8" /><label for="libsDefault8">фпп</label></div></li>
+</ul></li><button type="submit" text="Поиск по всем филиалам" visible="1" onClick="selectFilials();" class="button">Поиск по всем филиалам</button><button type="submit" text="Инверсия выбора по филиалам" visible="1" onClick="filialsInversion()" class="button">Инверсия выбора по филиалам</button></ul>
+</ul><script type="text/javascript">
+//<![CDATA[
+jQuery('#sources').treeview({ collapsed: true })
+//]]>
+</script><div class="submit"><input id="submitbutton" class="submit" type="submit" value="Искать" /></div><div class="submit"><input id="cleanform" type="button" class="submit" onclick="javascript:new_search();" value="Очистить" /></div></form><br /><!-- test -->
+<div id="tree_projectcategory" ></div>
+<!-- end -->
+
+<div id="ct">
+<div id="search_result"  style="width: 100%">
+</div>
+<div id="notice_details">
+	<div id="notice_short_tab" class="x-hide-display">Выберите запись для просмотра дополнительной информации</div>
+	<div id="notice_isbd_tab" class="x-hide-display"></div>
+	<div id="progress2" class="centered" style="display: none;">Карточка загружается..<br /><br /><img src="/opac/app/webroot/img/progress2.gif" alt="" /></div>
+	<div id="progress3" class="centered" style="display: none;">Список экземпляров загружается..<br /><br /><img src="/opac/app/webroot/img/progress2.gif" alt="" /></div>
+	<div id="progress4" class="centered" style="display: none;">Список связей загружается..<br /><br /><img src="/opac/app/webroot/img/progress2.gif" alt="" /></div>
+	<div id="notice_exemp_tab" class="x-hide-display"></div>
+	<div id="notice_liens_tab" class="x-hide-display"></div>
+	<div id="notice_hor_liens_tab" class="x-hide-display"></div>
+</div>
+
+</div>
+<div id="reservation">
+	<div class="title">Заголовок окна бронирования</div>
+	<div class="message">Сообщения об ошибке и предложение о бронировании</div>
+	<form action="/opac/index.php?url=/search_forms" id="reserv_form" after="reserv_form_after()" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST" /></div><script type="text/javascript">
+//<![CDATA[
+jQuery('#reserv_form').submit( function() { jQuery('#reserv_form').ajaxSubmit({success:function(data, textStatus) {reserv_form_success(request)}, async:true, type:'post'}); reserv_form_after();; return false;});
+//]]>
+</script><input type="hidden" name="data[Exemplaire][data]" id="ExemplaireData" />	<div class="input text">
+	<label for="UsagerCodbarU">Логин (штрих-код)<input name="data[Usager][CodbarU]" type="text" id="UsagerCodbarU" /></label>	</div>
+	<br style="line-height:0px;"/>
+	<div class="input text">
+	<label for="UsagerPassword">Пароль (имя)<input type="password" name="data[Usager][Password]" id="UsagerPassword" /></label>	</div>
+	<br/>
+	<div class="progress" style="display: none;">Индикатор процесса бронирования</div>
+	<div class="buttons">
+	<div class="submit"><input type="button" id="resButton" class="submit" onclick="do_reservation($j(this));" value="Бронировать" /></div><div class="submit"><input type="button" id="closeButton" class="submit  simplemodal-close" value="Закрыть" /></div><div class="submit"><input type="button" id="okButton" class="submit  simplemodal-close" style="display: none;" value="ОК" /></div></div></form>	
+	
+</div>
+</div><div id="fragment-2" class="history_tab"></div>
+</div></div>
+			</div>
+		</div>
+                                <!-- Yandex.Metrika informer -->
+<a href="https://metrika.yandex.ru/stat/?id=23091022&amp;from=informer"
+target="_blank" rel="nofollow"><img src="https://informer.yandex.ru/informer/23091022/3_0_ECECECFF_CCCCCCFF_0_pageviews"
+style="width:88px; height:31px; border:0;" alt="Яндекс.Метрика" title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)" class="ym-advanced-informer" data-cid="23091022" data-lang="ru" /></a>
+<!-- /Yandex.Metrika informer -->
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter23091022 = new Ya.Metrika({
+                    id:23091022,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true,
+                    ut:"noindex"
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/23091022?ut=noindex" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->	</div>
+	
+</div>
+<div style="clear: both;"></div>
+<div id="footer">
+	&copy; Все права защищены 	<a href="http://www.libermedia.ru" target="_blank">
+		ООО "Компания Либэр"	</a>, 2009 - 2026&nbsp; v.20.212</div>
+<div>
+</div>
+</body>
+</html>
