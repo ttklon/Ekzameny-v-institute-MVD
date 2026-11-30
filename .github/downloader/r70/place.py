@@ -212,7 +212,7 @@ def run():
     # --- статьи 2020–2022 годов и новее
     sp = os.path.join(HERE, 'sel_old.json'); drop = {l.split()[0] for f in ('sel_old_drop.txt', 'sel_jr_drop.txt', 'sel_core_drop.txt') for l in open(os.path.join(HERE, f), encoding='utf-8') if l.strip()}
     sel = []
-    for f in ('sel_old.json', 'sel_jr.json', 'sel_core.json', 'sel_q3.json', 'sel_j3.json'):
+    for f in ('sel_old.json', 'sel_jr.json', 'sel_core.json', 'sel_q3.json', 'sel_j3.json', 'sel_q4.json', 'sel_c22.json'):
         if os.path.exists(os.path.join(HERE, f)): sel += json.load(open(os.path.join(HERE, f), encoding='utf-8'))
     import sci_place as P
     os.chdir(ROOT)
@@ -324,7 +324,7 @@ def docs():
     for m in sorted(oart, key=lambda m: m['name']): o.append('| %s | %s | %d | %s | %s | %s |' % (m['name'], m['pub'], m['year'], m['how'], ', '.join(map(str, m['q'])), link(m)))
     o += ['', '### НС.4. Материалы 2023 года и новее', '', 'Положены в обычные папки базы.', '', '| Папка | Файл | Вид | Год | Откуда | Примечание |', '|---|---|---|---|---|---|']
     for m in new: o.append('| %s | %s | %s | %d | %s | %s |' % (os.path.dirname(m['rel']), m['name'], m['kind'], m['year'], link(m), m.get('note') or ''))
-    for m in sorted(art, key=lambda m: m['name']): o.append('| %s | %s | статья, %s | %d | %s | %s%s |' % (os.path.dirname(m['rel']), m['name'], m['pub'], m['year'], link(m), {'q': 'найдена точечным поиском по вопросу (круг 17)', 'j': 'третий обход журналов по выпускам (круг 17)'}.get(m['key'][0], 'найдена обходом журнала по выпускам'), ('; искалась под вопросы ' + ', '.join(map(str, m['q']))) if m['q'] else ''))
+    for m in sorted(art, key=lambda m: m['name']): o.append('| %s | %s | статья, %s | %d | %s | %s%s |' % (os.path.dirname(m['rel']), m['name'], m['pub'], m['year'], link(m), {'q': 'найдена точечным поиском по вопросу (круг 17)', 'j': 'третий обход журналов по выпускам (круг 17)', 'r': 'найдена точечным поиском по вопросу (круг 18)'}.get(m['key'][0], 'найдена обходом журнала по выпускам'), ('; искалась под вопросы ' + ', '.join(map(str, m['q']))) if m['q'] else ''))
     o += ['', '### НС.5. Нормативные правовые акты', '', 'Папка `1. Нормативные правовые акты`; исходные страницы сайтов — в подпапках «Исходные страницы (HTML)» под тем же названием. Тексты с ips.pravo.gov.ru — из государственной системы «Законодательство России»; остальные — неофициальные тексты, по официальному опубликованию не сверены. Названия файлов сокращены; название акта приведено в графе «Что в файле» так, как оно дано на странице-источнике.', '',
           '| Папка | Файл | Откуда | Что в файле | Привязан к вопросам |', '|---|---|---|---|---|']
     for m in npa: o.append('| %s | %s | %s | %s | %s |' % (m['folder'], m['name'], m['origin'], (('название акта: «%s»; ' % FULL[m['key'][1:]]) if m['key'][1:] in FULL else '') + m['what'], m['q'] or '—'))
