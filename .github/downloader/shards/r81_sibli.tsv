@@ -1,0 +1,1 @@
+sh	python3 .github/downloader/r70/sibli.py .github/downloader/r70/sibli_q1.txt .work/r70/sibli2 .work/r70/sibli2.tsv 2022	.work/r70/sibli2.log
