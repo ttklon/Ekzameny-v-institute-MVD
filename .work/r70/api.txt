@@ -1,10 +1,7 @@
-      3 issues
-      1 journal_id
-      1 /api/search
-      1 /api/notification/close
-      1 /api/notification
-      1 /api/m
-      1 /api/journals/newpop
-      1 /api/issue/
-      1 /api/articles/pop
-      1 /api/article/
+,a:r}},Hd={$:8},Fd=function(r){r:for(;;)if(r.b)if(r.b.b){var t=r.b,u=t;r=u;continue r}else{var e=r.a;return q(e)}else return R},Ud=function(r){return m(an,d(function(e,t,u){return n(O,t,u)}),f,r)},ct=l(function(r,e){if(e.$)return R;var t=e.a;return r(t)}),Vd=Ue(function(r,e,t,u,i,o,c,v,s){return{ct:c,bD:o,cw:r,ae:v,bW:t,F:u,c$:s,c7:e,dg:i}}),Jd=d(function(r,e,t){return{a4:r,cS:t,c6:e}}),Kv=function(){var r=m(H,"acronym",U,m(H,"alias_name",U,m(H,"id",cr,ir(Jd))));return I(Ar,"catalogs",qe(r),f,m(H,"year",cr,I(Ar,"ocr",qe(U),f,m(H,"link",U,I(Ar,"journal_link",U,"",I(Ar,"journal",U,"",m(H,"authors",qe(U),I(Ar,"annotation",U,"",m(H,"name",U,ir(Vd))))))))))}(),xd=d(function(r,e,t){return kt({a9:"/api/issue/"+(ar(r)+"/articles"),bk:n(ta,function(u){if(u.$){var o=u.a;return t(o)}else{var i=u.a;return e(i)}},qe(Kv))})}),Id=l(function(r,e){var t=l(function(o,c){var v=c.a,s=c.b,h=r(o);return tr(h,s)>0?a(o,h):a(v,s)});if(e.b)if(e.b.b){var u=e.a,i=e.b;return q(m(ue,t,a(u,r(u)),i).a)}else{var u=e.a;return q(u)}else return R}),rl=function(r){return{$:0,a:r}},el=l(function(r,e){return n(Tv,Vo(r),ar(e))}),Od=function(r){var e=r.bD===""?ar(r.ay):r.bD,t=$(["journal","n",e]),u=r.cF;switch(u.$){case 2:return n(ot,t,f);case 0:var i=u.a;return n(ot,t,$([n(el,"i",i.a4)]));case 1:var i=u.a;return n(ot,t,$([n(el,"i",i.a4)]));default:return n(ot,t,f)}},al=ea("replaceUrl",Ir),Nd=l(function(r,e){return{$:0,a:r,b:e}}),Xo=function(r){return{$:3,a:r}},Gd=function(r){return{$:1,a:r}},Wd={$:2},zd=l(function(r,e){return{$:5,a:r,b:e}}),tl=l(function(r,e){r:for(;;)switch(r.$){case 0:var t=r.a,u=n(Cr,a(e,W),n(Tr,function
+
+====
+404 page not found
+
+====
+[{"link":"/article/n/vzaimodeystvie-sotsialnogo-instituta-politsii-s-institutami-grazhdanskogo-obschestva","name":"ВЗАИМОДЕЙСТВИЕ СОЦИАЛЬНОГО ИНСТИТУТА ПОЛИЦИИ С ИНСТИТУТАМИ ГРАЖДАНСКОГО ОБЩЕСТВА","authors":["Кравцова Елена Александровна"],"year":2022},{"link":"/article/n/administrativno-pravovoe-regulirovanie-vynuzhdennoy-migratsii-v-rossiyskoy-federatsii-istoriko-pravovoy-analiz","name":"АДМИНИСТРАТИВНО-ПРАВОВОЕ РЕГУЛИРОВАНИЕ ВЫНУЖДЕННОЙ МИГРАЦИИ В РОССИЙСКОЙ ФЕДЕРАЦИИ: ИСТОРИКО-ПРАВОВОЙ АНАЛИЗ","authors":["Амельчаков Игорь Филиппович","Катаева Ольга Владимировна"],"year":2022},{"link":"/article/n/obespechenie-bezopasnosti-dorozhnogo-dvizheniya-na-mezhdunarodnom-urovne-i-v-rossiyskoy-federatsii","name":"ОБЕСПЕЧЕНИЕ БЕЗОПАСНОСТИ ДОРОЖНОГО ДВИЖЕНИЯ НА МЕЖДУНАРОДНОМ УРОВНЕ И В РОССИЙСКОЙ ФЕДЕРАЦИИ","authors":["Гордеева Анастасия Дмитриевна","Ляхов Павел Владимирович"],"year":2022},{"link":"/article/n/pravoohranitelnaya-sluzhba-retrospektivnyy-analiz-problemy-i-resheniya","name":"ПРАВООХРАНИТЕЛЬНАЯ СЛУЖБА: РЕТРОСПЕКТИВНЫЙ АНАЛИЗ, ПРОБЛЕМЫ И РЕШЕНИЯ"
