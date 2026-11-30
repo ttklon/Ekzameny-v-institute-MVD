@@ -45,7 +45,7 @@ def run():
         rows = []
         for q in qs:
             n = int(q['n']); a, miss = N.get(n, (0, 0)); m = M[n]
-            rows.append(dict(n=n, part=q['part'], text=q['text'], npa=a, miss=miss, sp=S.get(n, 0), lit=m['lit'], sci=m['sci'], art=m['art'], emp=m['emp'], old=m['old'] + m['oart']))
+            rows.append(dict(n=n, part=q['part'], text=q['text'], npa=a, miss=miss, sp=S.get(n, 0), lit=m['lit'], sci=m['sci'], art=m['art'], emp=m['emp'], old=m['old'] + m['oart'], olde=m['old']))
         for r in rows:
             r['mat'] = r['lit'] + r['sci'] + r['art'] + r['emp'] + r['old']; r['any'] = r['npa'] - r['miss'] + r['sp'] + r['mat']
         tot = len(rows)
@@ -71,7 +71,7 @@ def run():
         line('Есть эмпирический материал', cnt(lambda r: r['emp'] > 0))
         if cnt(lambda r: r['old'] > 0):
             line('Есть издание, лекция или статья до 2023 года (сверить с действующими актами)', cnt(lambda r: r['old'] > 0))
-            line('Есть учебное или научное издание, лекция (любого года) — без учёта статей', cnt(lambda r: r['lit'] + r['sci'] > 0 or r['old'] > 0))
+            line('Есть учебное или научное издание, лекция (любого года) — без учёта статей', cnt(lambda r: r['lit'] + r['sci'] > 0 or r['olde'] > 0))
             line('Материал только до 2023 года (новее программа не нашла)', cnt(lambda r: r['old'] > 0 and r['lit'] + r['sci'] + r['art'] + r['emp'] == 0))
         line('Есть и нормативный акт, и учебный или научный материал', cnt(lambda r: r['npa'] - r['miss'] > 0 and r['mat'] > 0))
         line('Только нормативные акты и судебная практика (учебных и научных материалов программа не нашла)', cnt(lambda r: r['mat'] == 0 and r['any'] > 0))
