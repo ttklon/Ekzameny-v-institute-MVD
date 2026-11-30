@@ -4,6 +4,7 @@
 import sys, re, html, time, subprocess, os
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 out, dbg = sys.argv[1], sys.argv[2]
+Y0 = int(sys.argv[3]) if len(sys.argv) > 3 else 2023
 os.makedirs(dbg, exist_ok=True)
 SEED = [l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jr_seed.tsv'), encoding='utf-8') if l.strip()]
 strip = lambda t: ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', t or '')).split())
@@ -26,24 +27,21 @@ with open(out, 'w', encoding='utf-8') as f:
         seen_j.add(slug)
         jp = get('https://cyberleninka.ru/journal/n/' + slug)
         open(os.path.join(dbg, slug[:60] + '.journal.html'), 'w', encoding='utf-8').write(jp[:300000])
-        issues = []
-        for m in re.finditer(r'href="(/journal/n/%s\?i=(\d+))"[^>]*>(.*?)</a>' % re.escape(slug), jp, re.S):
-            issues.append((m.group(1), strip(m.group(3))))
-        # год выпуска: в подписи ссылки или в ближайшем заголовке перед ней
-        years = {}
-        for m in re.finditer(r'href="(/journal/n/%s\?i=\d+)"' % re.escape(slug), jp):
-            back = jp[max(0, m.start() - 3000):m.start()]
-            ys = re.findall(r'(?<!\d)(20[012]\d)(?!\d)', strip(back))
-            years[m.group(1)] = ys[-1] if ys else ''
+        import json
+        issues = []; years = {}
+        mj = re.search(r'issues:\s*(\[.*?\])', jp, re.S)
+        for it in (json.loads(mj.group(1)) if mj else []):
+            href = '/journal/n/%s?i=%s' % (slug, it.get('id'))
+            issues.append((href, str(it.get('name') or '')))
+            years[href] = str(it.get('year') or '')
         f.write('\t'.join(('ЖУРНАЛ', name, slug, 'выпусков: %d' % len(issues))) + '\n')
         done = set(); first = True
         for href, label in issues:
             if href in done:
                 continue
             done.add(href)
-            y = re.search(r'20[012]\d', label)
-            y = y.group(0) if y else years.get(href, '')
-            if y and int(y) < 2023:
+            y = years.get(href, '')
+            if y and int(y) < Y0:
                 continue
             ip = get('https://cyberleninka.ru' + href.replace('&amp;', '&'))
             if first:
