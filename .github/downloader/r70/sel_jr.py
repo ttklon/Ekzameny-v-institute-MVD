@@ -3,7 +3,7 @@
 Берутся статьи, в названии которых есть признак дисциплины (дорожное движение, Госавтоинспекция, транспортное средство…);
 название сравнивается с вопросами, у которых нет раздела учебного или научного издания (включая издания до 2023 года);
 не более двух статей на вопрос. Аннотаций в списках выпусков нет — сравнение только по названию.
-Запуск: python3 sel_jr.py [show] — пишет r70/sel_jr.json и задания shards/r75_art*.tsv"""
+Запуск: python3 sel_jr.py [show] [queue] — пишет r70/sel_jr.json; с «queue» — ещё и задания shards/r75_art*.tsv"""
 import os, re, sys, json, math, hashlib, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); DL = os.path.dirname(HERE); ROOT = os.path.dirname(os.path.dirname(DL))
 sys.path.insert(0, os.path.join(DL, 'books'))
@@ -69,6 +69,7 @@ def run(show):
           '; по годам', dict(sorted(collections.Counter(c['year'] for c in keep).items())), '; вопросов со статьёй', len({x for c in keep for x in c['q']}))
     if show:
         for c in sel: print('%s\t%s\t%s\t%s\t%s\t| %s' % (c['n'][1:], c['sim'], c['year'], ','.join(map(str, c['q'][:3])), c['title'][:115], byn[c['q'][0]]['text'][:80]))
+    if "queue" not in sys.argv: return
     k = 3; b = [[] for _ in range(k)]
     for i, c in enumerate(keep): b[i % k].append(c)
     for i, x in enumerate(b, 1):
