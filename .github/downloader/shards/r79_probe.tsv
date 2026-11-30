@@ -1,1 +1,1 @@
-sh	python3 .github/downloader/r70/probe.py .github/downloader/r70/probe1.txt .work/r70/probe1 .work/r70/probe1.tsv	.work/r70/probe1.log
+sh	python3 .github/downloader/r70/probe.py .github/downloader/r70/probe2.txt .work/r70/probe2 .work/r70/probe2.tsv	.work/r70/probe2.log
