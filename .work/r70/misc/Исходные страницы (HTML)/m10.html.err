@@ -1,0 +1,287 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru">
+
+<head>
+
+  <title>Ошибка 404</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Cache-Control" content="max-age=10800" />
+  <meta HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE" />
+  
+  
+  <meta property="og:image" content="/_images/logotype_cube.png" />
+  <meta property="og:title" content="Ошибка 404" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="StudFiles" />
+  <meta property="og:url" content="/preview/16409579/" />
+  
+  
+  
+  
+  
+  
+  <!-- css -->
+
+  
+  
+    <link rel="stylesheet" href="/css/production/all_styles.css?v=104" type="text/css" />
+  
+
+  <!-- icon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="180x180" href="/favicon_180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_180.png">
+
+  <!-- script -->
+  <script>
+    var rootUrl             = 'https://studfile.net';
+    var selfUrl             = '/preview/16409579/';
+    var folderId            = false;
+    var pageTitle           = "Ошибка 404";
+    var folderDownload      = "false";
+    var currentPage         = '';
+    var tplHidePopupUniver  = true;
+    var tplHidePopupSubj    = true;
+  </script>
+
+  <!-- banner script -->
+  <style>
+  .banner_top:not(:empty) {min-height: 300px;}
+</style><script>
+    window.A24CopyWidget = {
+        deeplink: 'https://eduforms.org/?rid=bbb99a7db9a2b103&ulp={url}',
+        dailyLimit: 1,
+    };
+</script>
+<script src="https://avtor24.ru/assets/build/js/aiCopyWidget.bundle.js" async></script>
+  <script src="https://cdn.adfinity.pro/code/studfile.net/adfinity.js" async></script>
+
+</head>
+
+<body>
+  
+  <div class="page  ">
+
+    <div class="page_wrapper">
+      
+      
+      
+      <div class="header ">
+
+        <a href="/"><img src="/_images/logotype_hd.png" class="logotype" alt="Файловый архив студентов." /></a>
+        <a href="/"><span class="logotype">Файловый архив студентов.<br />1332 вуза, 5522 предмета.</span></a>
+        
+        
+
+        <!-- Begin of Panel pnlLogin -->
+          <div class="auth_block">
+            <a href="/login/" class="login enter_link">Войти</a> / <a href="/login/" class="enter_link">Регистрация</a>
+            <div class="popup_window" id="popup_login">
+              <div class="popup_header" id="univer_tabs">
+                <span class="close_popup"></span>
+                <a href="#signin" class="show_tab signin">Войти</a>
+                <a href="#signup" class="show_tab signup selected">Регистрация</a>
+              </div>
+              <div class="popup_content">
+                <div class="login_block block_signin login_bg">
+                  <form name="loginForm" method="post" action="" id="loginForm" class="std_form">
+                    <label for="txtLogin">Логин:</label>
+                    <INPUT type="text" name="txtLogin" value=""  id="txtLogin"  /> 
+                    <label for="txtPassword">Пароль:</label>
+                    <INPUT type="password" name="txtPassword"  id="txtPassword" > 
+                    <span class="forgot_pasword"><a href="/forgot_password/">Забыли пароль?</a></span>
+                    <label></label>
+                    <input type="hidden" name="skipRedirect" value="0" />
+                    <input type="hidden" name="btnLogin_submitValue" value="428898" /><input type="submit" name="btnLogin" value="Войти"  id="btnLogin" class="btn_standart"  />
+                  </form>
+                </div>
+                <div class="login_block block_signup login_bg"> <!-- register_bg -->
+                  <form name="registerForm" method="post" action="" id="registerForm" class="std_form">
+                    <label for="txtRegisterEmailAddress">Email:</label> 
+                    <INPUT type="text" name="txtRegisterEmailAddress" value=""  id="txtRegisterEmailAddress"  /> 
+                    <label for="txtRegisterEmail" class="email-field">Email повторно:</label>
+                    <INPUT type="text" name="txtRegisterEmail" value=""  id="txtRegisterEmail" class="email-field"  /> 
+                    <label for="txtRegisterLogin">Логин:</label> 
+                    <INPUT type="text" name="txtRegisterLogin" value=""  id="txtRegisterLogin"  />
+                    <label for="txtRegisterPassword">Пароль:</label> 
+                    <INPUT type="password" name="txtRegisterPassword"  id="txtRegisterPassword" >
+                    <label class="checkbox terms"><INPUT type="hidden" name="_isPostBack" value="1"><INPUT type="checkbox" name="ckbTermsRegistration"  id="ckbTermsRegistration" >Принимаю <a href="/terms/" target="_blank">пользовательское соглашение</a></label>
+
+                    <div class="captcha-holder hidden">
+                      <div class="g-recaptcha" data-sitekey="6Ld11IwUAAAAALwYCUAF0DiFNNpO7lVeUuxzoxDl"></div>
+                    </div>
+
+                    <input type="hidden" name="btnRegister_submitValue" value="945095" /><input type="submit" name="btnRegister" value="Зарегистрироваться"  id="btnRegister" class="btn_blue"  />
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        <!-- End of Panel pnlLogin -->
+
+        <div class="additional_menu">
+          <a href="/help/">FAQ</a> <a href="/contact_us/">Обратная связь</a> <a href="/feedback/">Вопросы и предложения</a>
+          <form action="" method="post">    
+            <INPUT type="text" name="txtSearchGo" value=""  id="txtSearchGo" placeholder="Поиск по файлам"  />
+            <input type="hidden" name="btnSearchGo_submitValue" value="134031" /><input type="submit" name="btnSearchGo" value="Go"  id="btnSearchGo" class="btn_standart"  />
+          </form>
+        </div>
+
+        <ul>
+          <li><a href="/">Вузы</a></li><li><a href="/all-vuz/">Предметы</a></li><li><a href="/users/">Пользователи</a></li>
+
+
+          <li class=" add_files"><a href="/login/" class="enter_link login">Добавить файлы</a></li>
+          <li class="advert"><a href="https://eduforms.org/?rid=bbb99a7db9a2b103" target="_blank">Реферат AI</a></li><li class="advert"><a href="#" class="mw-order-link">Заказать работу</a></li>
+        </ul>
+
+        <div class="clear"></div>
+      
+      </div>
+
+      <div class="content">
+
+
+	
+
+    <div class="select_subject"><br />Ошибка 404.<br /><br />Страница не найдена.</div>
+
+          </div>
+          <div class="banner_bottom"></div>
+      </div>
+  </div>
+
+  <div class="footer ">
+    <div class="footer_holder">
+      <div class="content  ">
+        <div class="border"></div>
+        <a href="/help/" class="link">Помощь</a> <a href="/contact_us/" class="link">Обратная связь</a> 
+        <a href="/feedback/" class="link">Вопросы и предложения</a> <a href="/terms/" class="link">Пользовательское соглашение</a> <a href="/privacy/" class="link">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup_add popup-captcha" id="popup_download_captcha">
+
+    <div class="popup_header" id="univer_tabs">
+      <span class="close" onclick="on_closePopup('popup_download_captcha');"></span>
+      <div class="title">Ограничение</div>
+    </div>
+      
+    <div class="tab_content">
+
+      <p>Для продолжения скачивания необходимо пройти капчу:</p>
+      
+      <form name="formCaptchaDownload" method="post" action="" id="formCaptchaDownload" class="std_form">
+        <div class="g-recaptcha" data-sitekey="6Ld11IwUAAAAALwYCUAF0DiFNNpO7lVeUuxzoxDl"></div>
+        <br />
+        <div style="text-align: center;">
+          <input id="postbut" class="btn_standart" type="submit" value="Продолжить скачивание" />
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    if (window.addEventListener !== undefined) {
+
+      window.addEventListener("popstate", function(e) {
+
+        var kyRe    = /\#([0-9]+)/g;
+        var kyArray = kyRe.exec(window.location.href);
+
+        if (kyArray != null && kyArray[1]) {
+
+          // console.log('1');
+
+        } else {
+
+          var regFolder    = /folder:([0-9]+)/g;
+          var folderResult = regFolder.exec(location.pathname);
+          
+          if (folderResult != null && folderResult[1]) {
+
+            on_downloadFoldersContentList(folderResult[1], false);
+
+          } else if (window.folderId !== undefined && folderId) {
+
+            on_getListFiles(folderId, false);
+
+          } else {
+
+            var regUserIndex    = /users\/([0-9a-zA-Z_]+)\/$/g;
+            var userIndexResult = regUserIndex.exec(location.pathname);
+
+            if (userIndexResult != null && userIndexResult[1]) {
+              $('.comments_holder').css('display', 'block');
+              $('#files_list').html('');
+              $('.tree_expand').css('display', 'none');
+              $('.sidebar li').removeClass('selected');
+              $('.sidebar a').removeClass('selected');
+            }
+
+          }
+
+        }
+
+      }, false);
+
+    }
+
+  </script>
+  
+  <!-- Google Analytics counter -->
+    <script>
+    window ['gtag_enable_tcf_support'] = true;
+    </script>
+    
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-11137462-6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-11137462-6');
+    </script>
+  <!-- Google Analytics counter -->
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript" >
+     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+     m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+     ym(321550, "init", {
+          clickmap:true,
+          trackLinks:true,
+          accurateTrackBounce:true
+     });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/321550" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->   
+
+  
+
+  
+  
+  
+
+  
+
+  
+
+
+  
+  
+    <script  type="text/javascript" src="/js/production/studfiles.min.js?v=104"></script>
+  
+
+</body>
+</html>
