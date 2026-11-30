@@ -1,0 +1,1 @@
+sh	python3 .github/downloader/r70/jr.py .work/r70/journals2_5.tsv .work/r70/jrdbg2 2020 jr2_seed5.tsv	.work/r70/jr2_5.log
