@@ -30,7 +30,11 @@ with open(out, 'w', encoding='utf-8') as f:
         import json
         issues = []; years = {}
         mj = re.search(r'issues:\s*(\[.*?\])', jp, re.S)
-        for it in (json.loads(mj.group(1)) if mj else []):
+        try:
+            its = json.loads(mj.group(1)) if mj else []
+        except ValueError:      # в названии выпуска встретилась «]» — разбор по отдельным записям
+            its = [dict(id=int(i), name=n, year=y) for i, n, y in re.findall(r'\{"id":(\d+),"name":"((?:[^"\\]|\\.)*)","year":"?(\d{4})', jp)]
+        for it in its:
             href = '/journal/n/%s?i=%s' % (slug, it.get('id'))
             issues.append((href, str(it.get('name') or '')))
             years[href] = str(it.get('year') or '')
