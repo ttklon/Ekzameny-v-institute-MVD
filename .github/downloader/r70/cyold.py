@@ -14,12 +14,17 @@ with open(out, 'w', encoding='utf-8') as f:
         tag, _, q = line.rstrip('\n').partition('\t')
         total += 1
         body = json.dumps({'mode': 'articles', 'q': q, 'size': 60, 'from': 0, 'year_from': y1, 'year_to': y2}, ensure_ascii=False)
-        r = subprocess.run(['curl', '-sS', '--connect-timeout', '15', '--max-time', '60', '-A', UA, '-H', 'Content-Type: application/json',
-                            '--data', body.encode('utf-8'), 'https://cyberleninka.ru/api/search'], capture_output=True)
-        time.sleep(1.0)
-        try:
-            arts = json.loads(r.stdout.decode('utf-8', 'replace')).get('articles', [])
-        except Exception:
+        arts = None
+        for attempt in range(5):   # сайт временами отвечает «error code: 520» — повтор с растущей паузой
+            r = subprocess.run(['curl', '-sS', '--connect-timeout', '15', '--max-time', '60', '-A', UA, '-H', 'Content-Type: application/json',
+                                '--data', body.encode('utf-8'), 'https://cyberleninka.ru/api/search'], capture_output=True)
+            time.sleep(1.0)
+            try:
+                arts = json.loads(r.stdout.decode('utf-8', 'replace')).get('articles', [])
+                break
+            except Exception:
+                time.sleep(20 * (attempt + 1))
+        if arts is None:
             f.write('\t'.join((tag, 'ОШИБКА', '', '', '', q, '', r.stdout[:80].decode('utf-8', 'replace'))) + '\n')
             continue
         n += 1
