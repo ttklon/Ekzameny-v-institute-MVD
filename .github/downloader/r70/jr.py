@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Обход профильных журналов на cyberleninka.ru по выпускам (не поиском по словам): все статьи выпусков с 2023 года.
+"""Обход профильных журналов на cyberleninka.ru по выпускам (не поиском по словам): все статьи выпусков с заданного года (список статей выпуска — /api/issue/<номер>/articles).
 Адрес журнала берётся со страницы известной статьи этого журнала. Запуск: python3 jr.py <таблица> <каталог для образцов страниц>"""
 import sys, re, html, time, subprocess, os
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 out, dbg = sys.argv[1], sys.argv[2]
 Y0 = int(sys.argv[3]) if len(sys.argv) > 3 else 2023
 os.makedirs(dbg, exist_ok=True)
-SEED = [l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jr_seed.tsv'), encoding='utf-8') if l.strip()]
+SEED = [l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[4] if len(sys.argv) > 4 else 'jr_seed.tsv'), encoding='utf-8') if l.strip()]
 strip = lambda t: ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', t or '')).split())
 def get(u):
     r = subprocess.run(['curl', '-sS', '-L', '--compressed', '--connect-timeout', '15', '--max-time', '60', '-A', UA, '-H', 'Accept-Language: ru-RU,ru;q=0.9', u], capture_output=True)
@@ -43,18 +43,14 @@ with open(out, 'w', encoding='utf-8') as f:
             y = years.get(href, '')
             if y and int(y) < Y0:
                 continue
-            ip = get('https://cyberleninka.ru' + href.replace('&amp;', '&'))
+            raw = get('https://cyberleninka.ru/api/issue/%s/articles' % href.rsplit('=', 1)[1])
             if first:
-                open(os.path.join(dbg, slug[:60] + '.issue.html'), 'w', encoding='utf-8').write(ip[:300000]); first = False
-            head = re.search(r'<h1[^>]*>(.*?)</h1>', ip, re.S)
-            head = strip(head.group(1)) if head else ''
-            sub = re.search(r'<title[^>]*>(.*?)</title>', ip, re.S)
-            sub = strip(sub.group(1)) if sub else ''
-            got = set()
-            for m in re.finditer(r'<a[^>]*href="(/article/n/[^"]+)"[^>]*>(.*?)</a>', ip, re.S):
-                if m.group(1) in got:
-                    continue
-                got.add(m.group(1))
-                f.write('\t'.join(('СТАТЬЯ', name, y, label, sub[:120], m.group(1), strip(m.group(2))[:400])) + '\n'); rows += 1
+                open(os.path.join(dbg, slug[:60] + '.issue.json'), 'w', encoding='utf-8').write(raw[:300000]); first = False
+            try:
+                arts = json.loads(raw)
+            except Exception:
+                f.write('\t'.join(('ОШИБКА ВЫПУСКА', name, y, label, raw[:120].replace('\n', ' '))) + '\n'); continue
+            for a in arts:
+                f.write('\t'.join(('СТАТЬЯ', name, str(a.get('year') or y), label, '; '.join(a.get('authors') or []), a.get('link') or '', strip(a.get('name'))[:400], strip(a.get('annotation'))[:400])) + '\n'); rows += 1
             f.flush()
 print('журналов: %d, статей: %d' % (len(seen_j), rows))
