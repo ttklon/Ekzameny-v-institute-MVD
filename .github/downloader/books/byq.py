@@ -106,7 +106,7 @@ def sources(d):
             if m['cat'] == 'npa': continue
             rel = '%s/%s%s' % (D, SRC, m['rel']); show = m['rel'][len(FOLD[m['cat']]):]
             if m['cat'] in ('art', 'oart'): out.append(dict(cat=m['cat'], rel=rel, show=show, title=m['title'], extra=m.get('ann', ''), key=m['key'], garbled=m.get('garbled', False), parts=m.get('parts', []), forq=m.get('q', [])))
-            else: out.append(dict(cat=m['cat'], rel=rel, show=show, title=m['title'], extra='', journal=m['kind'] == 'журнал', forq=m.get('q', [])))
+            else: out.append(dict(cat=m['cat'], rel=rel, show=show, title=m['title'], extra='', journal=m['kind'] == 'журнал', forq=m.get('q', []), qread=m.get('qread', False)))
     return out
 # ---- оглавления изданий: записи «заголовок — страница» ----
 HDR = re.compile(r'(?im)^\s*(оглавление|содержание|с о д е р ж а н и е|о г л а в л е н и е)\s*:?\s*$')
@@ -343,7 +343,7 @@ def line(ix, x):
     o = '- %s · `%s%s` — ' % (KIND[s['cat']], FOLD[s['cat']], s['show'])
     if u['kind'] == 'toc': o += '«%s», с. %d по оглавлению (страницы файла %s)' % (short(u['title']), u['p'], '%d–%d' % (u['f'], u['f2']) if u['f2'] > u['f'] else '%d' % u['f'])
     elif u['kind'] == 'art': o += '«%s»%s%s' % (short(u['title']), ' (текст в файле не извлекается, сверено только название)' if s.get('garbled') else '', ' — добор: статья найдена под этот вопрос, её название просмотрено в паре с вопросом' if fin < 0 else '')
-    else: o += 'издание целиком: подобрано под этот вопрос по названию, содержание не читалось' if fin < 0 else 'издание целиком: с темой вопроса совпало его название'
+    else: o += ('издание целиком: подобрано под этот вопрос, оглавление и страницы по теме вопроса просмотрены' if s.get('qread') else 'издание целиком: подобрано под этот вопрос по названию, содержание не читалось') if fin < 0 else 'издание целиком: с темой вопроса совпало его название'
     return o
 def ranges(ns):
     out = []; a = b = None
