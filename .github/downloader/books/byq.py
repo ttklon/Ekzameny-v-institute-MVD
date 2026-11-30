@@ -9,7 +9,7 @@ import os, re, sys, json, math, subprocess, collections
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); DL = os.path.dirname(HERE); ROOT = os.path.dirname(os.path.dirname(DL))
 CACHE = os.environ.get('BYQ_CACHE', '/tmp/txt')
-TODAY = '29.11.2026'
+TODAY = '30.11.2026'
 DISC = {'g': ('Деятельность Госавтоинспекции', 'gai'), 's': ('Обеспечение собственной безопасности органов внутренних дел', 'sb')}
 SRC = '2. Источники/'
 F3 = SRC + '3. Учебная литература/'; F4 = SRC + '4. Научные материалы (с 2023 года)/'; F5 = SRC + '5. Эмпирические материалы (с 2023 года)/'
@@ -99,6 +99,14 @@ def sources(d):
             for c in json.load(open(os.path.join(HERE, f), encoding='utf-8')): ann[c['n']] = c.get('ann', '')
     for s in out:
         if s['cat'] == 'art': s['extra'] = ann.get(s['key'], '')
+    # новый сбор 30.11.2026 (r70/place.py): издания, лекции и статьи старше 2023 года идут отдельными видами «old» и «oart»
+    p70 = os.path.join(DL, 'r70', 'manifest_r70.json')
+    if d == 'g' and os.path.exists(p70):
+        for m in json.load(open(p70, encoding='utf-8')):
+            if m['cat'] == 'npa': continue
+            rel = '%s/%s%s' % (D, SRC, m['rel']); show = m['rel'][len(FOLD[m['cat']]):]
+            if m['cat'] in ('art', 'oart'): out.append(dict(cat=m['cat'], rel=rel, show=show, title=m['title'], extra=m.get('ann', ''), key=m['key'], garbled=m.get('garbled', False), parts=m.get('parts', []), forq=m.get('q', [])))
+            else: out.append(dict(cat=m['cat'], rel=rel, show=show, title=m['title'], extra='', journal=m['kind'] == 'журнал'))
     return out
 # ---- оглавления изданий: записи «заголовок — страница» ----
 HDR = re.compile(r'(?im)^\s*(оглавление|содержание|с о д е р ж а н и е|о г л а в л е н и е)\s*:?\s*$')
@@ -180,7 +188,7 @@ def build(d):
     for fi, s in enumerate(src):
         if s['rel'] not in oid or not (os.path.exists(os.path.join(ROOT, s['rel'])) or s.get('ingit')): nofile += 1; s['first'] = len(dl); s['n'] = 0; continue
         pg = pages_of(s['rel'], oid[s['rel']]); s['first'] = len(dl)
-        units = [(0, (s['title'] + '. ') * 3 + s['extra'])] + [(i + 1, t) for i, t in enumerate(pg)] if s['cat'] == 'art' else [(i + 1, t) for i, t in enumerate(pg)]
+        units = [(0, (s['title'] + '. ') * 3 + s['extra'])] + [(i + 1, t) for i, t in enumerate(pg)] if s['cat'] in ('art', 'oart') else [(i + 1, t) for i, t in enumerate(pg)]
         for pno, text in units:
             tk = tokens(text); di = len(dl); dl.append(len(tk)); pfile.append(fi); ppage.append(pno); bad.append(pno > 0 and service(text))
             for pos, t in enumerate(tk):
@@ -260,7 +268,7 @@ def units(ix):
     oid = oids(); U = []; stat = collections.Counter()
     for fi, s in enumerate(ix['src']):
         if not s['n']: continue
-        if s['cat'] == 'art':
+        if s['cat'] in ('art', 'oart'):
             U.append(dict(fi=fi, kind='art', title=s['title'], own=tokens(s['title']), ext=tokens(s['extra']), lo=s['first'], hi=s['first'] + s['n'] - 1)); continue
         U.append(dict(fi=fi, kind='file', title=s['title'], own=tokens(s['title']), ext=[], lo=s['first'], hi=s['first'] + s['n'] - 1))
         pg = pages_of(s['rel'], oid[s['rel']]); ents, tp = entries(pg)
@@ -308,9 +316,9 @@ def match(ix, q, fin=None):
 # ---- вывод ----
 T_LIST, T_BODY = 0.40, 0.40          # порог включения по заголовку, порог подтверждения текстом раздела
 CHECKED = {'g': (20, 11, 7, 2), 's': (20, 10, 4, 6)}   # выборочный просмотр строк глазами: всего, по теме вопроса, смежная тема, мимо темы
-LIMIT = collections.OrderedDict([('lit', 3), ('sci', 3), ('art', 3), ('emp', 2)])
-KIND = {'lit': 'учебное издание', 'sci': 'научное издание', 'art': 'статья', 'emp': 'эмпирический материал'}
-FOLD = {'lit': '3. Учебная литература/', 'sci': '4. Научные материалы (с 2023 года)/', 'art': '4. Научные материалы (с 2023 года)/', 'emp': '5. Эмпирические материалы (с 2023 года)/'}
+LIMIT = collections.OrderedDict([('lit', 3), ('sci', 3), ('art', 3), ('emp', 2), ('old', 3), ('oart', 2)])
+KIND = {'lit': 'учебное издание', 'sci': 'научное издание', 'art': 'статья', 'emp': 'эмпирический материал', 'old': 'издание или лекция до 2023 года (сверить с действующими актами)', 'oart': 'статья 2018–2022 годов (сверить с действующими актами)'}
+FOLD = {'lit': '3. Учебная литература/', 'sci': '4. Научные материалы (с 2023 года)/', 'art': '4. Научные материалы (с 2023 года)/', 'emp': '5. Эмпирические материалы (с 2023 года)/', 'old': '4. Научные материалы (с 2023 года)/', 'oart': '4. Научные материалы (с 2023 года)/'}
 def pick(ix, q):
     """Строки для одного вопроса: по каждому файлу лучший заголовок, затем отбор по порогам и лимитам."""
     seen = set(); got = collections.defaultdict(list)
@@ -326,7 +334,7 @@ def pick(ix, q):
     # статьи добора (more.py): подобраны под этот вопрос, название просмотрено в паре с вопросом; ставятся и тогда, когда общее правило их не отнесло (отметка — оценка -1)
     if 'forq' not in ix: ix['forq'] = collections.defaultdict(list); [ix['forq'][n].append(ui) for ui, u in enumerate(ix['U']) if u['kind'] == 'art' for n in ix['src'][u['fi']].get('forq', [])]
     for ui in ix['forq'].get(q['n'], []):
-        if ix['U'][ui]['fi'] not in seen: seen.add(ix['U'][ui]['fi']); got['art'].append((-1.0, 0.0, 0.0, ui))
+        if ix['U'][ui]['fi'] not in seen: seen.add(ix['U'][ui]['fi']); got[ix['src'][ix['U'][ui]['fi']]['cat']].append((-1.0, 0.0, 0.0, ui))
     return [x for c in LIMIT for x in got[c]]
 def short(t, n=230):
     t = re.sub(r'\s+', ' ', t).strip(' .'); return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
@@ -356,7 +364,9 @@ def write(d, ix):
          'Файл показывает, в каком учебном или научном издании, в какой статье и в каком статистическом обзоре есть раздел на тему вопроса и на каких страницах он находится. '
          'Материалы найдены для **%d из %d вопросов**. По остальным %d вопросам подходящего заголовка не нашлось — они перечислены в конце каждого раздела.' % (len(has), nq, nq - len(has)), '',
          '| Вид материала | Файлов в папке | Файлов, попавших в привязку | Вопросов с таким материалом | Строк |', '|---|---|---|---|---|']
-    for c, nm in (('lit', 'Учебные издания (папка 3)'), ('sci', 'Научные издания: сборники, журналы, монографии (папка 4)'), ('art', 'Статьи (папка 4, подпапка «Статьи»)'), ('emp', 'Эмпирические материалы (папка 5), только файлы PDF')):
+    for c, nm in (('lit', 'Учебные издания (папка 3)'), ('sci', 'Научные издания: сборники, журналы, монографии (папка 4)'), ('art', 'Статьи (папка 4, подпапка «Статьи»)'), ('emp', 'Эмпирические материалы (папка 5), только файлы PDF'),
+                  ('old', 'Издания и лекции до 2023 года (папка 4, подпапка «Издания до 2023 года (сверить с действующими актами)»)'), ('oart', 'Статьи 2018–2022 годов (та же подпапка)')):
+        if not tot[c] and c in ('old', 'oart'): continue
         o.append('| %s | %d | %d | %d | %d |' % (nm, tot[c], files[c], qcat[c], cnt[c]))
     o += ['', '## Как составлена привязка', '',
           'Привязка сделана программой, глазами тексты не читались. Сравнивались не страницы, а заголовки:', '',
