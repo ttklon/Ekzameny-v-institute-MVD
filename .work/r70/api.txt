@@ -1,0 +1,10 @@
+      3 issues
+      1 journal_id
+      1 /api/search
+      1 /api/notification/close
+      1 /api/notification
+      1 /api/m
+      1 /api/journals/newpop
+      1 /api/issue/
+      1 /api/articles/pop
+      1 /api/article/
