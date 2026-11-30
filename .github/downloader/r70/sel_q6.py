@@ -2,6 +2,7 @@
 """Круг 20: точечный поиск статей 2020–2026 годов
   — по 178 вопросам, у которых были только акты и страницы изданий (cy_q6.txt → cy6.tsv),
   — по 45 вопросам без материалов и страниц, новыми короткими запросами (cy_q7.txt → cy7.tsv);
+  — по 132 вопросам, оставшимся без литературы после этого, третьими запросами (cy_q8.txt → cy8.tsv);
   — повторный просмотр выдачи кругов 19 и 20 (cy5.tsv, cy6.tsv, cy7.tsv) по вопросам, оставшимся без литературы: статьи, в названии которых
     слов запроса мало, но название относится к дорожному движению или к полиции, просмотрены глазами и взяты через sel_q6_keep.txt.
 Отбор: статья ещё не в базе и не отбиралась, в названии или аннотации есть слова запроса; окончательно — просмотром названий.
@@ -16,7 +17,7 @@ st = Stemmer.Stemmer('russian')
 STOP = set('и в на по с о об при для от к из за как его их или а не до над под во со то же ли бы это этот эта эти'.split())
 tok = lambda s: {st.stemWord(w) for w in re.findall(r'[а-яёa-z0-9]{3,}', s.lower().replace('ё', 'е')) if w not in STOP}
 W = os.path.join(ROOT, '.work', 'r70')
-SRC = (('cy6.tsv', 'cy_q6.txt'), ('cy7.tsv', 'cy_q7.txt'), ('cy5.tsv', 'cy_q5.txt'))
+SRC = (('cy6.tsv', 'cy_q6.txt'), ('cy7.tsv', 'cy_q7.txt'), ('cy5.tsv', 'cy_q5.txt'), ('cy8.tsv', 'cy_q8.txt'))
 old = {m['url'].replace('https://cyberleninka.ru', '') for m in json.load(open(os.path.join(DL, 'books', 'manifest_sci.json'), encoding='utf-8')) if m.get('url')}
 for f in ('sel_old.json', 'sel_jr.json', 'sel_core.json', 'sel_q3.json', 'sel_j3.json', 'sel_q4.json', 'sel_c22.json', 'sel_c21.json', 'sel_j3b.json', 'sel_q5.json'):
     old |= {c['slug'] for c in json.load(open(os.path.join(HERE, f), encoding='utf-8'))}
