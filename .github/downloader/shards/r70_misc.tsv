@@ -1,0 +1,8 @@
+get	https://auimvd.edu.kz/wp-content/uploads/2025/02/tyryshkin-v.v.-organizacziya-upravleniya-v-ovd.pdf	.work/r70/misc/m01.pdf
+get	http://lib.sibli.ru/elib/0059415.pdf	.work/r70/misc/m02.pdf
+get	https://dot.qpa.edu.kz/bible/files/147061004.pdf	.work/r70/misc/m03.pdf
+get	https://www.siberianlawreview.ru/jour/article/download/2026/1686	.work/r70/misc/m04.pdf
+get	https://oreluniver.ru/public/file/archive/mtitm_ZHURNAL_1-3(88)_merged.pdf	.work/r70/misc/m05.pdf
+get	https://www.tstu.ru/book/elib/pdf/2015/penchin-t.pdf	.work/r70/misc/m06.pdf
+crawl	http://lib.sibli.ru/elib/#1,5	.work/r70/sibli.tsv
+sh	python3 .github/downloader/r70/jr.py .work/r70/journals.tsv .work/r70/jrdbg	.work/r70/jr.log
