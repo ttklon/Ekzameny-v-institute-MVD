@@ -1,1 +1,0 @@
-sh	python3 .github/downloader/r70/cyold.py .github/downloader/r70/cy_q6.txt .work/r70/cy6.tsv 2020 2026 20	.work/r70/cy6.log
