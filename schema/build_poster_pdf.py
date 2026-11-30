@@ -34,7 +34,7 @@ ACCENT_FILL = colors.HexColor("#F4F4F4")
 
 W, H = landscape(A4)                      # 841.9 x 595.3
 ML = MR = 1.2 * cm
-MT, MB = 0.8 * cm, 0.8 * cm
+MT, MB = 0.7 * cm, 0.7 * cm
 USABLE = W - ML - MR
 GAP = 0.22 * cm
 N = len(P.COLS)
@@ -83,17 +83,29 @@ def header_flow(c):
 def body_flow(c):
     parts = []
     for j, (label, lines) in enumerate(c["blocks"]):
-        lab = label.upper()
-        if j:
-            parts.append(Paragraph("<b>%s</b>" % lab,
-                                   st(fs=6.7, ld=7.7, spaceBefore=4.5, spaceAfter=1.2)))
+        parts.append(Paragraph("<b>%s</b>" % label.upper(),
+                               st(fs=6.7, ld=7.5, spaceBefore=0 if j == 0 else 4,
+                                  spaceAfter=1)))
+        if all(isinstance(l, tuple) for l in lines):
+            # развилка: три ветви под общей вертикальной линейкой-«стволом»
+            rows = []
+            for mark, txt in lines:
+                txt = txt.replace("\u2192", '<font name="Arrow">&#8594;</font>')
+                rows.append([Paragraph("<b>%s</b>&nbsp; %s" % (mark, txt),
+                                       st(fs=7.4, ld=8.6, al=TA_LEFT))])
+            t = Table(rows, colWidths=[COLW - 18], hAlign="LEFT")
+            t.setStyle(TableStyle([("LINEBEFORE", (0, 0), (0, -1), 1.0, INK),
+                                   ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                                   ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                   ("TOPPADDING", (0, 0), (-1, -1), 0),
+                                   ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+                                   ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+            parts.append(t)
         else:
-            parts.append(Paragraph("<b>%s</b>" % lab,
-                                   st(fs=6.7, ld=7.7, spaceAfter=1.2)))
-        for ln in lines:
-            parts.append(Paragraph("— " + ln,
-                                   st(fs=7.5, ld=8.85, al=TA_JUSTIFY, leftIndent=5,
-                                      firstLineIndent=-5)))
+            for ln in lines:
+                parts.append(Paragraph("— " + ln,
+                                       st(fs=7.4, ld=8.62, al=TA_JUSTIFY, leftIndent=5,
+                                          firstLineIndent=-5, spaceAfter=0.6)))
     return parts
 
 
@@ -118,8 +130,8 @@ style = [("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
          ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
          ("TOPPADDING", (0, 0), (-1, 0), 4),
          ("BOTTOMPADDING", (0, 0), (-1, 0), 4),
-         ("TOPPADDING", (0, 1), (-1, 1), 3.5),
-         ("BOTTOMPADDING", (0, 1), (-1, 1), 3.5)]
+         ("TOPPADDING", (0, 1), (-1, 1), 3.0),
+         ("BOTTOMPADDING", (0, 1), (-1, 1), 3.0)]
 for i, c in enumerate(P.COLS):
     j = i * 2
     fill = GREY_FILL if c["grey"] else (ACCENT_FILL if c.get("accent") else colors.white)
@@ -135,8 +147,8 @@ S.append(t)
 S.append(Spacer(1, 2))
 S.append(Rule(1.2, 3))
 S.append(Spacer(1, 2))
-S.append(Paragraph("<b>%s</b>" % P.FOOT, st(fs=7.5, ld=8.8, al=TA_JUSTIFY)))
-S.append(Paragraph(P.SOURCES, st(fs=5.7, ld=6.9, c=GREY, al=TA_JUSTIFY, spaceBefore=1.5)))
+S.append(Paragraph("<b>%s</b>" % P.FOOT, st(fs=7.3, ld=8.6, al=TA_JUSTIFY)))
+S.append(Paragraph(P.SOURCES, st(fs=5.5, ld=6.6, c=GREY, al=TA_JUSTIFY, spaceBefore=1.2)))
 
 
 def plain(canv, docp):

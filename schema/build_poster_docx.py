@@ -25,7 +25,7 @@ ACCENT_FILL = "F4F4F4"    # блок предложения
 
 # A4 landscape
 PAGE_W, PAGE_H = 29.7, 21.0
-ML, MR, MT, MB = 1.2, 1.2, 0.8, 0.8
+ML, MR, MT, MB = 1.2, 1.2, 0.7, 0.7
 USABLE = PAGE_W - ML - MR          # 27.3
 GAP = 0.22
 N = len(P.COLS)
@@ -219,9 +219,19 @@ for i, c in enumerate(P.COLS):
             pPr.append(bdr)
         for ln in lines:
             pp = cell.add_paragraph()
-            p_fmt(pp, 0, 1.4, 1.02, "just", indent=0.18, first_line=-0.18)
-            set_run(pp.add_run("— "), 7.7, False, False, INK)
-            set_run(pp.add_run(ln), 7.7, False, False, INK)
+            if isinstance(ln, tuple):          # ветвь развилки
+                mark, txt = ln
+                p_fmt(pp, 0, 1.6, 1.02, "left", indent=0.8, first_line=-0.55)
+                pPr = pp._p.get_or_add_pPr()
+                bdr = OxmlElement("w:pBdr")
+                bdr.append(_el("w:left", val="single", sz=8, space=6, color=INK))
+                pPr.append(bdr)
+                set_run(pp.add_run(mark + "  "), 7.7, True, False, INK)
+                set_run(pp.add_run(txt), 7.7, False, False, INK)
+            else:
+                p_fmt(pp, 0, 1.4, 1.02, "just", indent=0.18, first_line=-0.18)
+                set_run(pp.add_run("— "), 7.7, False, False, INK)
+                set_run(pp.add_run(ln), 7.7, False, False, INK)
 
 # --- вывод
 para_rule(doc, "top", 14, 5, before=6, after=2)
