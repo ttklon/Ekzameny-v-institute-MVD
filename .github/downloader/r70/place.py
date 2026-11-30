@@ -198,8 +198,11 @@ LIB21_SKIP = {'001': 'управление автомобилями для пе�
  '041': 'издание 2016 года (папка библиотеки помечена 2020 годом)', '046': 'зарубежный опыт'}
 LIB21 = {l.split('\t')[0]: '«' + re.sub(r'^(0+ )?\d{4} ?', '', l.rstrip('\n').split('\t')[2].split('/')[-2]) + '» (раздел «' + l.rstrip('\n').split('\t')[2].split('/')[-3] + '»)' for l in open(os.path.join(HERE, 'lib21_list.tsv'), encoding='utf-8') if l.strip()}
 # издания круга 18, подобранные под конкретный вопрос по названию (содержание не читалось): ключ -> вопросы
-EDQ = {'b011': [175, 559, 562, 563, 564, 565], 'b010': [562], 'b003': [748], 'b004': [748], 'b005': [748], 'b026': [62], 'b036': [62], 'b029': [547], 'b022': [577], 'b007': [584]}
+EDQ = {'b011': [169, 173, 175, 559, 562, 563, 564, 565], 'b010': [562], 'b003': [748], 'b004': [748], 'b005': [748], 'b026': [62], 'b036': [62], 'b029': [547], 'b022': [577], 'b007': [584]}
 EDQ.update(EDQ21)
+# закреплённые привязки: общее правило books/byq.py относило эти издания к этим вопросам (сходство 0,40–0,41 при пороге 0,40), а после пополнения базы оценка сдвинулась ниже порога — привязка сохранена вручную
+EDPIN = {'050': [304], 'b014': [570]}
+EDQ.update(EDPIN)
 # загружены в круге 18, но не взяты: номер строки lib22_list.tsv -> причина
 LIB22_SKIP = {'006': 'материалы конференции о подразделениях делопроизводства и режима — не о Госавтоинспекции', '008': 'учебное пособие Академии МВД Республики Беларусь — иное законодательство',
  '013': 'о подразделениях по противодействию экстремизму', '023': 'охрана труда при работе со средствами связи — техническое',
@@ -300,7 +303,7 @@ def run():
         put(src, fold + name)
         url = MISC_URL.get(key) or urls.get(key, '')
         man.append(dict(key='r' + key, cat=cat, rel=fold + name, name=name, authors=au, title=title, kind=kind, pub=pub, year=year, pages=pages, size=os.path.getsize(src), sha=h, url=url,
-                        origin='lib.eioskuimvd.ru' if url.startswith(LIB) else re.sub(r'^https?://([^/]+)/.*$', r'\1', url), note=NOTE.get(key, ''), q=EDQ.get(key, []), qread=key in EDQ21 or key == 'b011'))
+                        origin='lib.eioskuimvd.ru' if url.startswith(LIB) else re.sub(r'^https?://([^/]+)/.*$', r'\1', url), note=NOTE.get(key, ''), q=EDQ.get(key, []), qread=key in EDQ21 or key == 'b011', qpin=key in EDPIN))
         st['изданий ' + ('2020–2022 годов' if cat == 'old' else '2023 года и новее')] += 1
     # --- лекции
     for src in sorted(glob.glob(os.path.join(W, 'umkpdf', 'Л_*.pdf')), key=lambda x: [int(a) for a in re.findall(r'\d+', os.path.basename(x))]):
@@ -340,7 +343,9 @@ def run():
         shas.add(h)
         al = [S5.author(a).split()[0].replace('ѐ', 'ё') for a in re.split(r'[,;]\s*', c['authors']) if a.strip() and not re.search(r'центр|университет|институт|академи|мвд', a, re.I)]
         au = ', '.join(al[:2]) + (' и др.' if len(al) > 2 else '')
-        title = P.art_title(c['title']); name = P.art_name(S5.clean(au), title, c['journal'], c['year']); base, k = name, 2
+        title = P.art_title(c['title']); name = P.art_name(S5.clean(au), title, c['journal'], c['year'])
+        while len(name.encode('utf-8')) > 228 and re.search(r'\S+ \S+…\. ', name): name = re.sub(r' \S+…\. ', '…. ', name, count=1)      # длинное имя: из названия убирается по слову
+        base, k = name, 2
         while name.lower() in taken: name = base[:-4] + ' (%d).pdf' % k; k += 1
         taken.add(name.lower()); new = int(c['year']) >= 2023; fold = (F4 + 'Статьи/') if new else OLDA
         put(src, fold + name)
