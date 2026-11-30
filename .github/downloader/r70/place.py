@@ -210,9 +210,10 @@ def run():
         man.append(dict(key='rU' + os.path.basename(src)[0], cat='old', rel=OLDL + name, name=name, authors='', title=title, kind='методические материалы', pub='ОрЮИ МВД', year=2022, pages=pages, size=os.path.getsize(src), sha=sha(src),
                         url=urls.get('015', ''), origin='lib.eioskuimvd.ru', note='файл Word из архива учебно-методического комплекса переведён в PDF программой LibreOffice')); st['материалов к лекциям'] += 1
     # --- статьи 2020–2022 годов и новее
-    sp = os.path.join(HERE, 'sel_old.json'); drop = {l.split()[0] for f in ('sel_old_drop.txt', 'sel_jr_drop.txt') for l in open(os.path.join(HERE, f), encoding='utf-8') if l.strip()}
-    extra = os.path.join(HERE, 'sel_jr.json')
-    sel = (json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []) + (json.load(open(extra, encoding='utf-8')) if os.path.exists(extra) else [])
+    sp = os.path.join(HERE, 'sel_old.json'); drop = {l.split()[0] for f in ('sel_old_drop.txt', 'sel_jr_drop.txt', 'sel_core_drop.txt') for l in open(os.path.join(HERE, f), encoding='utf-8') if l.strip()}
+    sel = []
+    for f in ('sel_old.json', 'sel_jr.json', 'sel_core.json'):
+        if os.path.exists(os.path.join(HERE, f)): sel += json.load(open(os.path.join(HERE, f), encoding='utf-8'))
     import sci_place as P
     os.chdir(ROOT)
     S5 = P.S5
